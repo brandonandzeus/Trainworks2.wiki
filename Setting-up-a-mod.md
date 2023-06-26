@@ -2,7 +2,7 @@
 
 If you haven't yet set up the [Monster Train modloader](https://steamcommunity.com/sharedfiles/filedetails/?id=2187468759), do that first, then come back.
 
-Before you can begin adding content, you have to set up the mod to use the modloader.
+Before you can begin adding content, you have to set up the game to use the modloader.
 
 ## Setting up a Visual Studio project
 
