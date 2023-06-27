@@ -14,9 +14,9 @@ private void ModifyFrozenLance()
 
 ## Getting the CardData
 
-The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `TrainworksModdingTools.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it.
+The first thing we need to do is find the FrozenLance CardData. Add a new using statement for `Trainworks.Managers`. Instead of using Harmony to fetch it, we'll make the framework do it.
 
-First, we need to get Frozen Lance's ID. You could find this in-game or via AssetStudio, but the framework defines a number of constants for us, so we'll use those instead. Add another using statement for `TrainworksModdingTools.Constants`.
+First, we need to get Frozen Lance's ID. You could find this in-game or via AssetStudio, but the framework defines a number of constants for us, so we'll use those instead. Add another using statement for `Trainworks.ConstantsV2`.
 
 To get the ID:
 `string frozenLanceID = VanillaCardIDs.FrozenLance;`
