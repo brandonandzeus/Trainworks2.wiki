@@ -4,6 +4,8 @@ The following are commonly used when modding, and it is recommended that you dow
 
 ## 1. Any C# decompiler
 
+We use a decompiler to browse the code for Monster Train, finding out how the game works at a deeper level, and determining existing functions that need to be patched. It is an essential tool for any modder.
+
 Here are some options on a C# decompiler
 * [dnSpy](https://github.com/0xd4d/dnSpy) frequently used by the MT community
 * [ILSpy](https://github.com/icsharpcode/ILSpy) the author uses this one.
@@ -14,6 +16,8 @@ Start up the decompiler. Navigate to the `MonsterTrain_Data/Managed` folder and 
 If you spend some time looking around, you'll notice that the cards are nowhere to be found. There's no Frozen Lance in the code. That's because cards don't have their own classes; they're loaded from Unity assets. In order to view them, we'll need another program:
 
 ## 2. A Unity asset explorer
+
+The unity asset explorer is essential for dumping data from the game. All of the game data can be found in an asset explorer. 
 
 There's really only one good option for this right now, and it's [AssetStudio](https://github.com/Perfare/AssetStudio)
 
