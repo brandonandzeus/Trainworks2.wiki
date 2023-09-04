@@ -207,16 +207,16 @@ Last but not least, we need to add this entire effect to the Frozen Lance CardDa
 
 `frozenLanceData.GetEffects().Add(frostbiteEffect);`
 
-### Finally (on how Card's descriptions)
+### Finally (on how Cards generate their descriptions)
 
-If you boot up the game, you'll notice that Frozen Lance pierces, deals 12 damage, and inflicts 327 frostbite. But, strangely enough, the frostbite isn't in the description. Descriptions are explained more in the custom localization tutorial, but the short version:
+If you boot up the game, you'll notice that Frozen Lance pierces, deals 12 damage, and inflicts 327 frostbite. But, strangely enough, the frostbite isn't in the description. Descriptions are explained more in the [custom localization tutorial](Adding-Custom-Localization), but the short version:
 
 - Traits add themselves to card text.
 - Effects do not; they are displayed as part of the card's description, which is stored in the game assets.
 - To modify the card's description, we would have to either write a Harmony patch or replace it entirely. In the [custom localization tutorial](Adding-Custom-Localization), we will replace it entirely.
 
 ## Wrapping up
-So now you should have all of the information needed to modify existing cards and if you wish to only modify cards in your mod, this should be sufficient. However, it is still recommended to continue with the next few tutorials; we will cover other parts of cards, clans, units, and relics and how the framework can help build those for you without Reflection.
+Now you should have all of the information needed to modify existing cards and if you wish to only modify cards in your mod, this should be sufficient. However, it is still recommended to continue with the next few tutorials; we will cover other parts of cards, clans, units, and relics and how the framework can help build those for you without Reflection.
 
 ## A few on-your-own exercises.
 1. How would you add Permafrost instead of Piercing to Frozen Lance instead? Hint: There are a few cards in the Stygian Guard clan with this Trait.
