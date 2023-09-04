@@ -41,7 +41,7 @@ new CardDataBuilder
     {
         new CardEffectDataBuilder
         {
-            EffectStateType = VanillaCardEffectTypes.CardEffectSpawnMonster,
+            EffectStateType = typeof(CardEffectSpawnMonster),
             TargetMode = TargetMode.DropTargetCharacter,
             ParamCharacterDataBuilder = new CharacterDataBuilder
             {
@@ -64,14 +64,14 @@ Much of what's here is either the same as it was for spell cards or fairly self-
 - `CardPoolIDs`: Unlike spell cards which are usually just stuffed into the MegaPool, monsters go into banner pools. Since this is a Stygian card (for now), we'll put it in the Stygian pool. We'll also put it in the UnitsAllBanner pool, which holds all banner units in the game.
 - `EffectStateType`: Notice how this is CardEffectSpawnMonster. All monster cards will use this CardEffect.
 - `TargetMode`: Again, all monster cards will use DropTargetCharacter.
-- `ParamCharacterDataBuilder`: This is the actual character data that the monster card will summon.
+- `ParamCharacterDataBuilder`: This is the actual character data that the monster card will summon. All unit data monsters and heroes are instances of `CharacterData`.
 - `CharacterID`: As with CardID, this must be unique.
 - `Name`: As with the card, setting the Name field will set it for all languages. If you want your mod to support localization, you'll want to use NameKey, which is covered in the [custom localization tutorial](Adding-Custom-Localization).
 - `Size`: The capacity you need in the room you want to summon the monster.
 - `Health`: Its health stat.
 - `AttackDamage`: Its attack stat.
 - `AssetPath`: As with cards, this should be the path relative to your plugin dll. This will be the monster's art (which is distinct from the card's art, which we used up above). Setting it this way will only use a static image; for animated character art, see the dedicated tutorial.
-- `SubtypeKeys`: A list of keys corresponding to subtypes. This is where we use the Dragon subtype key we created higher up. If you wanted to use a vanilla subtype, All of the subtypes are documented in `Trainworks.Constants.VanillaSubtypeIDs`, or you can find them in AssetStudio.
+- `SubtypeKeys`: A list of keys corresponding to subtypes. This is where we use the Dragon subtype key we created higher up. If you want to use a vanilla subtype, All of the subtypes are documented in `Trainworks.Constants.VanillaSubtypeIDs`, or you can find them in AssetStudio.
 
 Add the card to your starting deck and hop in-game to ensure that it works as expected. Congratulations! You've made your first monster card. It's agonizingly boring, so let's make another one with a bit more spice to it.
 
@@ -79,7 +79,7 @@ Add the card to your starting deck and hop in-game to ensure that it works as ex
 
 Ever-efficient, we're going to reuse the subtype we made in the previous step by creating *another* Dragon card. Download the card art [here](https://i.postimg.cc/dL021K83/dragoncostume.png) and the character art [here.](https://i.postimg.cc/Yhy1Ly33/dragoncostume-character.png)
 
-This character is a dragon costume. When it takes a hit, it puts on a new costume (graphical effect not included), gaining a damage shield. If you remember from the last tutorial, Cards can have triggers; now we show that also Characters can have triggers too!
+This character is a dragon costume. When it takes a hit, it puts on a new costume (graphical effect not included), gaining a damage shield. If you remember from the last tutorial, Cards can have triggers; now we show that Characters can have triggers too!
 
 ```
 var dragonCostumeCharacter = new CharacterDataBuilder
@@ -102,7 +102,7 @@ var dragonCostumeCharacter = new CharacterDataBuilder
             {
                 new CardEffectDataBuilder
                 {
-                    EffectStateType = VanillaCardEffectTypes.CardEffectAddStatusEffect,
+                    EffectStateType = typeof(CardEffectAddStatusEffect),
                     TargetMode = TargetMode.Self,
                     TargetTeamType = Team.Type.Monsters,
                     ParamStatusEffects =
@@ -144,7 +144,7 @@ new CardDataBuilder
     {
         new CardEffectDataBuilder
         {
-            EffectStateType = VanillaCardEffectTypes.CardEffectSpawnMonster,
+            EffectStateType = typeof(CardEffectSpawnMonster),
             TargetMode = TargetMode.DropTargetCharacter,
             ParamCharacterDataBuilder = dragonCostumeCharacter
         }
@@ -156,7 +156,7 @@ new CardDataBuilder
 
 This time we'll be adding a card of an existing type: a new morsel. Grab the card art [here](https://i.postimg.cc/hJzhvTbZ/applemorsel.png) and the character art [here.](https://i.postimg.cc/3ysNvNt8/applemorsel-character.png)
 
-Apple Morsel is a morsel in the same tier as Rubble Morsel. It's not very good, and it'll show up a lot. Actually, playing with it will grossly skew your morsel pool toward bad cards, so don't try any serious runs. Its effect: it's so disgusting (because it's not a rock) that the eater takes 5 damage and gains Rage 3.
+Apple Morsel is a morsel in the same tier as Rubble Morsel. It's not very good, and it'll show up a lot. Actually, playing with it will grossly skew your morsel pool toward bad cards, so don't try any serious runs. Its effect: It's so disgusting (because it's not a rock) that the eater takes 5 damage and gains Rage 3.
 
 
 As with the previous example, we'll start with the character data.
@@ -183,7 +183,7 @@ var appleMorselCharacter = new CharacterDataBuilder
             {
                 new CardEffectDataBuilder
                 {
-                    EffectStateType = VanillaCardEffectTypes.CardEffectAddStatusEffect,
+                    EffectStateType = typeof(CardEffectAddStatusEffect),
                     TargetMode = TargetMode.LastFeederCharacter,
                     TargetTeamType = Team.Type.Monsters,
                     ParamStatusEffects =
@@ -197,7 +197,7 @@ var appleMorselCharacter = new CharacterDataBuilder
                 },
                 new CardEffectDataBuilder
                 {
-                    EffectStateType = VanillaCardEffectTypes.CardEffectDamage,
+                    EffectStateType = typeof(CardEffectDamage),
                     TargetMode = TargetMode.LastFeederCharacter,
                     TargetTeamType = Team.Type.Monsters,
                     ParamInt = 5
@@ -243,7 +243,7 @@ new CardDataBuilder
     {
         new CardEffectDataBuilder
         {
-            EffectStateType = VanillaCardEffectTypes.CardEffectSpawnMonster,
+            EffectStateType = typeof(CardEffectSpawnMonster),
             TargetMode = TargetMode.DropTargetCharacter,
             ParamCharacterDataBuilder = appleMorselCharacter
         }
@@ -255,7 +255,7 @@ The big difference you'll notice here is in `CardPoolIDs`. Why, there are tons o
 
 ## Frost Fury
 
-For the last monster card, we will touch on a unique aspect that Monsters have but cards don't have, Room Modifiers. A RoomModifier is basically a passive effect applied to the room when the Monster is in the room, but it can do so much more. Some great examples of Monsters with RoomModifiers are Deranged Brute (rage damage modification), Mollusc Mage (magic power modification), and Tethy's Conduit upgrade path (spell cost modification).
+For the last monster card, we will touch on a unique aspect that Monsters have but cards don't have, Room Modifiers. A RoomModifier is basically a passive effect applied to the room when the Monster is in the room, but it can do so much more. Some great examples of Monsters with RoomModifiers are [Deranged Brute (rage damage modification)](https://github.com/brandonandzeus/MonsterTrainGameData/blob/main/CharacterData/Deranged%20Brute.json#L11), [Mollusc Mage (magic power modification)](https://github.com/brandonandzeus/MonsterTrainGameData/blob/main/CharacterData/Molluscmage.json#L13), and [Tethy's Conduit upgrade path (spell cost modification)](https://github.com/brandonandzeus/MonsterTrainGameData/blob/main/CardUpgradeTreeData/Tethys%20Titansbane.json#L83).
 
 So let's give an example of this concept; this time, we will make a character that has a RoomModifier that buffs any unit with 10 additional damage while the said unit has regen. Since we need a way to give Regen to a unit, let's add a trigger on Harvest to give all friendly units on floor 2 regen.
 
@@ -365,7 +365,7 @@ Congrats on reading until the end. This and the last tutorial should cover the m
 4. How to make a morsel unit and modify the morsel pools.
 5. How to make a monster with a RoomModifier.
 
-Again with AssetStudio and some research, there's no limit to what you can make here. Some additional things that Monsters can do that weren't covered here.
+Again with the [MonsterTrainGameData](https://github.com/brandonandzeus/MonsterTrainGameData/tree/main/CharacterData) repo and some research, there's no limit to what you can make here. Some additional things that Monsters can do that weren't covered here.
 
 1. Enchanters. Units that apply a status effect to other units on the floor as soon as they are spawned or moved to the floor. Units such as Wyldenten or ConduitInfiltrator are examples.
 2. Heroes. Heroes can also be created with CharacterDataBuilder. Making new hero types and bosses is beyond the scope of this tutorial.
