@@ -2,15 +2,17 @@
 
 That's right. It's finally time.
 
-A word of warning: this tutorial is quite long, and it assumes you've gone through all the previous tutorials. We need things to put in the clan-- that's what all the previous tutorials were for. Plus the knowledge gained from them is pretty much essential for understanding what happens here.
+A word of warning: this tutorial is quite long, and it assumes you've gone through all the previous tutorials. We need things to put in the clan, which is what all the previous tutorials were for. Plus, the knowledge they gained is essential for understanding what happens here.
+
+If you get lost, a working example with this code is available in this [repo](https://github.com/brandonandzeus/MonsterTrainModdingTemplate)
 
 ## Test Clan
 
-For this tutorial, we will be creating the fantastically named "Test Clan." We're not doing it all in one step this time, though. First we're going to establish the absolute basics, and once that's up and running we'll come back to fill in the details.
+For this tutorial, we will create the fantastically named "Test Clan." We're not doing it all in one step this time, though. First, we're going to establish the absolute basics, and once that's up and running, we'll come back to fill in the details.
 
-First thing we need to do is make some sprites for the clan icon. Or rather, we would need to... if I hadn't already done it! Acquire the clan icon [here](https://i.postimg.cc/G4cXq1gD/testclan-large.png) and the silhouette icon [here.](https://i.postimg.cc/HV0SwLzH/testclan-silhouette.png) There are actually three different clan icon sizes, but the large one alone is sufficient; the game will handle the downsizing for us.
+The first thing we need to do is make some sprites for the clan icon. Or rather, we would need to... if I hadn't already done it! Acquire the clan icon [here](https://i.postimg.cc/G4cXq1gD/testclan-large.png) and the silhouette icon [here.](https://i.postimg.cc/HV0SwLzH/testclan-silhouette.png) There are three different clan icon sizes, but the large one alone is sufficient; the game will handle the downsizing for us.
 
-Usually when I post code examples I post the builder alone and let you figure out how you want to organize it, but this time it's important that we set the ID aside.
+Usually, when I post code examples, I post the builder alone and let you figure out how you want to organize it, but this time, it is essential that we set the ID aside.
 
 ```
 class TestClan
@@ -46,15 +48,15 @@ Notice how before the builder, we create a static readonly string ID. As I said,
 - `Name`: Like the name field of every other builder, this sets it for all languages.
 - `Description`: Displayed on the clan select screen if selected as your main clan.
 - `SubclassDescription`: Displayed on the clan select screen if selected as your allied clan.
-- `CardStyle`: Choose who you want your clan's cards to look like. We'll change this later, but for now, let's just make our cards look like Stygian.
+- `CardStyle`: Choose who you want your clan's cards to look like. We'll change this later, but let's make our cards look like Stygian.
 - `IconAssetPaths`: Always a list of size four. In order: small icon, medium icon, large icon, silhouette icon. As I said, for this example, we're only using the large and silhouette icons.
 - `UiColor` and `UiColorDark`: Used in a few places to highlight certain UI elements with a clan-specific flair.
 
-And that's it! Clans sure are easy, right? So let's just boot up the game, start a run, and CRASH. Unfortunately, clans require a bit more than just this to work. Let's move on to the next step.
+And that's it! Clans sure are straightforward, right? So let's boot up the game, start a run, and CRASH. Unfortunately, clans require a bit more than just this to work. Let's move on to the next step.
 
 ## Test Clan Banner
 
-If your clan has no associated banner, it will crash as soon as you click the play button, so we need to add one. That means more art assets! Prepare your eyes for the most hideous banner you'll hopefully ever see:
+If your clan has no associated banner, it will crash when you click the play button, so we need to add one. That means more art assets! Prepare your eyes for the most hideous banner you'll hopefully ever see:
 
 [Disabled sprite](https://i.postimg.cc/VNhS9PG0/Test-Clan-Banner-Disabled.png)  
 [Disabled + Visited](https://i.postimg.cc/xTPcxzp2/Test-Clan-Banner-Visited-Disabled.png)  
@@ -75,13 +77,11 @@ CardPool cardPool = new CardPoolBuilder
         DragonCostume.ID,
     },
 }.BuildAndRegister();
-
-
 ```
 
 You can add any number of cards to this Pool, and they'll get added to the pool for your banner. 
 
-A banner is an example of a Reward Node. Reward Nodes hold RewardData, which in this case will be the "pick a unit from this pool" reward.
+A banner is an example of a Reward Node. Reward Nodes hold RewardData, which will be the "pick a unit from this pool" reward.
 
 ```
 new RewardNodeDataBuilder()
@@ -126,15 +126,15 @@ new RewardNodeDataBuilder()
 }.BuildAndRegister();
 ```
 
-Skipping the obvious fields this time since there are a lot of them.
+I am skipping the obvious fields this time since there are a lot of them.
 
-- `MapNodePoolIDs`: The game pulls reward nodes from node pools. In actuality, how it works is slightly different, but from our perspective, it's easiest to think of it like that. These pools hold all the game's banners, and when the game goes to pick one, it chooses the one matching the current clan. If you were to register multiple banners for a single clan, they'd both be able to show up at these banner nodes.
+- `MapNodePoolIDs`: The game pulls reward nodes from node pools. How it works is slightly different, but from our perspective, it's easiest to think of it like that. These pools hold all the game's banners, and when the game goes to pick one, it chooses the one matching the current clan. If you were to register multiple banners for a single clan, they'd both be able to show up at these banner nodes.
 - `RequiredClassID`: Remember how I made a big deal out of us setting aside `TestClan.ID` earlier? This is only the first of many times we'll use it.
-- `___SpritePath`: Banners have a ton of sprites to fill in. Frozen is for banners in future zones, enabled is for banners in your current zone, disabled is for when you choose the other path (at that point, you can no longer choose it), and DisabledVisited is after you pick a unit from it. The glow's the highlight you get for hovering over it, the map icon is for the main map, and the minimap icon is for the minimap.
-- `SkipCheckInBattleMode`: When you click to start a battle, if you haven't yet visited this node, the game will bother you with a "Hey, you haven't visited here yet" alert. If this is set to true, it won't display that in Hell Rush. If you're unsure what to put, just know that this should be true for banners. There's also a `SkipCheckIfFullHealth`, but since we want it to be false and it defaults to false, we left it off here.
+- `___SpritePath`: Banners have a ton of sprites to fill in. Frozen is for banners in future zones, enabled is for banners in your current zone, disabled is for when you choose the other path (at that point, you can no longer choose it), and DisabledVisited is after you pick a unit from it. The glow's the highlight you get for hovering over it; the map icon is for the main map, and the minimap icon is for the minimap.
+- `SkipCheckInBattleMode`: When you click to start a battle, if you haven't yet visited this node, the game will bother you with a "Hey, you haven't visited here yet" alert. If this is set to true, it won't display that in Hell Rush. If you're unsure what to put, know that this should be true for banners. There's also a `SkipCheckIfFullHealth`, but since we want it to be false and it defaults to false, we left it off here.
 - For the other (non-textual) fields, what we set is the same across all banners.
 
-Surely now we'll be able to start a run with our new clan, right? WRONG. Of course not. We don't have a champion yet!
+Indeed, now we'll be able to start a run with our new clan, right? WRONG. Of course not. We don't have a champion yet!
 
 ## Test Clan Champion
 
@@ -154,7 +154,7 @@ var championCharacterBuilder = new CharacterDataBuilder
 };
 ```
 
-As I said, as simple as we can make it. Notice how we aren't calling `BuildAndRegister()` on it. No harm if you do, but that'll happen implicitly when we build the next step, so no point in repeating work. Next, let's do the hard part of it. For champions, we use a special `ChampionCardDataBuilder`:
+As I said, it is as simple as we can make it. Notice how we aren't calling `BuildAndRegister()` on it. No harm if you do, but that'll happen implicitly when we build the next step, so there is no point in repeating work. Next, let's do the hard part of it. For champions, we use a special `ChampionCardDataBuilder`:
 
 ```
 new ChampionCardDataBuilder()
@@ -169,11 +169,11 @@ new ChampionCardDataBuilder()
 }.BuildAndRegister(0);
 ```
 
-A few things to point out here.
+Here are a few things to point here.
 
 - `Champion`: This is a *builder,* not a full character. Specifically, it's the CharacterDataBuilder for your champion's character, which we made two minutes ago.
 - `ChampionIconPath`: Regular CardDataBuilders didn't have this field! Like all other asset paths, it's relative to your plugin dll.
-- `StarterCardID`: The name says it all. Fun fact: as you can see in this example, the card doesn't need to be marked with a starter card rarity, and the clan doesn't matter.
+- `StarterCardID`: The name says it all. Fun fact: As you can see in this example, the card doesn't need to be marked with a starter card rarity, and the clan doesn't matter.
 - You may notice the omission of several fields. "Why, this is much simpler than Blue-Eyes White Dragon was!", you may exclaim. Because champion cards are guaranteed to be monster cards, the ChampionCardDataBuilder can handle the obvious parts for us. This is all that's needed to put our champion in the game.
 
 This time, if you build, boot up the game, and start a run, you'll actually make it in! Don't visit any champ upgrade stations, though. We didn't give our champion any upgrade paths, so it'll break the game. Again, we'll fill in that stuff next tutorial.
