@@ -66,6 +66,7 @@ Time for an explanation of what we have so far.
 - `IconPath`: As the comment states, this should be a black-and-white image. The background is handled by `DisplayCategory`
 - `ParamInt`: This parameter is passed to StatusEffectStateType we will use it to set the Effect's Magnitude.
 
+If you ever need help determining what values to set for these various parameters, I suggest taking a look at an existing status and copy the fields it uses. In this case I looked at [Melee Weakness](https://github.com/brandonandzeus/MonsterTrainGameData/blob/main/StatusEffectData/MeleeWeakness.json) when coming up with this status effect.
 
 ## StatusEffectWeakenState
 
@@ -206,6 +207,6 @@ Lastly, change the ChampionCardDataBuilder to use Rustify as its starter.
             }.BuildAndRegister(0);
 ```
 
-And there you have it, your first custom status effect! Again this doesn't cover all there is to status effects. I suggest you look up the vanilla status effects to see how they work, most of the code for status effects is self-contained, but as you can see from other statuses like Phased and Damage Shield, the code could be present in more places in the code base.
+And there you have it, your first custom status effect! Again this doesn't cover all there is to status effects. I suggest you look up the [vanilla status effects](https://github.com/brandonandzeus/MonsterTrainGameData/tree/main/StatusEffectData) to see how they work, most of the code for status effects is self-contained, but as you can see from other statuses like Phased and Damage Shield, the code could be present in more places in the code base.
 
 Next: [Custom Card Traits](Custom-Card-Traits)
