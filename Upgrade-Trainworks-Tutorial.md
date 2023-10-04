@@ -48,7 +48,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 ## CardTraitDataBuilder
 
 * **Property `TraitStateName` is no longer settable.** Use `TraitStateType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
-* **Property `ParamStatusEffects` is a list now. See `CardEffectDataBuilder` for the reason.
+* **Property `ParamStatusEffects` is a list now.** See `CardEffectDataBuilder` for the reason.
 * **Fixed Bug** CardTraits previously had their `ParamCardData` set to the `CardData` of where the trait was applied. This is a bug in Trainworks V1 that prevents Custom Cards with Traits that do something with `ParamCardData` not to work as expected.
 * **Property `ParamSubtype` defaults to Subtype_None.**
 * **Property `ParamTeamType` defaults to Team.Type.Heroes.**
