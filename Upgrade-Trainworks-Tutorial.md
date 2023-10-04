@@ -1,6 +1,6 @@
 # Switching from Trainworks V1 to Trainworks V2.
 
-If you already have code written for Trainworks prior to May 2023 or already have a mod written for Monster Train using Trainworks Modding Tools this page is for you. There have been a number of improvements (speed and design wise) and bug fixes to the modding framework; however, switching isn't so simple. The upgrade is opt-in, meaning you will have to switch the following using statements in your code to use the newer Builders.
+If you already have code written for Trainworks prior to October 2023 or already have a mod written for Monster Train using Trainworks Modding Tools this page is for you. There have been a number of improvements (speed and design wise) and bug fixes to the modding framework; however, switching isn't so simple. The upgrade is opt-in, meaning you will have to switch the following using statements in your code to use the newer Builders.
 
 ```
 using Trainworks.Builders > using Trainworks.BuildersV2
