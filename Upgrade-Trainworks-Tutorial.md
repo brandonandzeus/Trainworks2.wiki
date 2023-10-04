@@ -1,13 +1,29 @@
 # Switching from Trainworks V1 to Trainworks V2.
 
-If you already have code written for Trainworks prior to October 2023 or already have a mod written for Monster Train using Trainworks Modding Tools this page is for you. There have been a number of improvements (speed and design wise) and bug fixes to the modding framework; however, switching isn't so simple. The upgrade is opt-in, meaning you will have to switch the following using statements in your code to use the newer Builders.
+If you already have code written for Trainworks prior to October 2023 or already have a mod written for Monster Train using Trainworks Modding Tools this page is for you. 
+
+## Why switch?
+There have been a number of improvements (speed and design-wise) and bug fixes to the modding framework.
+
+* Support for many things added in the DLC that weren't included before. Unit synthesis builder objects are now a part of CharacterDataBuilder.
+* Various Bug fixes for known issues especially with custom clans and enhancers.
+  See the following issues from the original repo:
+  * [#134](https://github.com/KittenAqua/TrainworksModdingTools/issues/134)
+  * [#130](https://github.com/KittenAqua/TrainworksModdingTools/issues/130)
+  * [#129](https://github.com/KittenAqua/TrainworksModdingTools/issues/129)
+  * [#125](https://github.com/KittenAqua/TrainworksModdingTools/issues/125)
+  * [#85](https://github.com/KittenAqua/TrainworksModdingTools/issues/85)
+  * [#71](https://github.com/KittenAqua/TrainworksModdingTools/issues/71)
+* New builders are outlined below.
+
+However, the upgrade is opt-in, meaning you will have to switch the following using statements in your code to use the newer Builders. This is done to not change the behavior of existing mods. For instance, some mods may have depended on certain behavior or attempted to fix bugs in the framework within their own mod, so to not break existing mods the newer code is opt-in.
 
 ```
 using Trainworks.Builders > using Trainworks.BuildersV2
 using Trainworks.Constants > using Trainworks.ConstantsV2
 ```
 
-However, API changes will break existing code, hence the newer namespaces. Most of the changes are to keep the framework consistent or prevent logic errors in code. Some Builders may require a unique ID where it did not previously. Here I will attempt to list all of the incompatible changes or renamed properties or inform of new properties to make the code more concise. **Bolded** changes are potentially breaking API changes.
+However, this isn't a drop-in replacement. API changes will break existing code, hence the newer namespaces. Most of the breaking changes were done to keep the framework consistent or prevent logic errors in code. Some Builders may require a unique ID where it did not previously (to generate localization keys). Here I will attempt to list all of the incompatible changes or renamed properties or inform of new properties to make the code more concise. **Bolded** changes are potentially breaking API changes.
 
 ## CardDataBuilder
 
@@ -70,7 +86,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## CardUpgradeMaskDataBuilder
 
-* **New required Property `CardUpgradeMaskID`.** Not a hard requirement to set this, but technically the object should have a name.
+* **New required Property `CardUpgradeMaskID`.** Not a hard requirement to set this and will throw a warning if unset, but technically the object should have a name.
 
 ## CardUpgradeTreeDataBuilder
 
@@ -89,7 +105,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## CharacterChatterDataBuilder
 
-* **NEW**
+* **NEW** thanks to ThreeFishes for the original implementation that was adopted.
 
 ## CharacterTriggerDataBuilder
 
@@ -139,7 +155,7 @@ However, API changes will break existing code, hence the newer namespaces. Most 
 
 ## RelicEffectDataBuilder
 
-* **Property `RelicEffectClassName` is no longer settable.** Use `RelicEffectClassType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details why.
+* **Property `RelicEffectClassName` is no longer settable.** Use `RelicEffectClassType` instead. See: `EffectStateName` in `CardEffectDataBuilder` for details on why.
 * **Properties `TooltipBodyKey` and `TooltipTitleKey` are no longer set by default.** These shouldn't be too commonly used, and using the Class Name is a bad identifier to use since the strings can be much longer than just the class name. Again See: `EffectStateName` in `CardEffectDataBuilder`
 * **`AdditionalTooltips` is now a List instead of an Array.** This is to keep consistency with `CardEffectDataBuilder`.
 * **`ParamCharacterSubtype` now defaults to Subtype_None.**
