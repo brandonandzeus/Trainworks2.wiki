@@ -29,7 +29,7 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 
 * **Removed Property `LinkedClass`**. Use `ClanID` instead. Having both was a confusing interface to indicate whether or not the card was clanless.
 * **Removed Property `FallbackData`**. Unnecessary this should set itself. 
-* **Removed functions `SetClan`** (Use `ClanID` property instead) **and `AddToCardPool`** (use `CardPoolIDs` property instead).**
+* **Removed functions `SetClan`** (Use `ClanID` property instead) **and `AddToCardPool`** (use `CardPoolIDs` property instead).
 * Added `InitialKeyboardTarget` and `RequireDLC`.
 * New property `StartingUpgradeBuilders` which is a convenience builder for `StartingUpgrades`.
 
@@ -81,7 +81,7 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 ## CardUpgradeDataBuilder
 
 * **New required Property `UpgradeID`.**. Previously `UpgradeTitle` was required; it no longer is since that property is not always required.
-* **Renamed `UpgradeIconPath` to `AssetPath`. This keeps consistency with other Builders.
+* **Renamed `UpgradeIconPath` to `AssetPath`.** This keeps consistency with other Builders.
 * Added new properties `IsUnique`, `LickedPactDuplicateRarity`, `SourceSynthesisUnit`, and `IsUnitSynthesisUpgrade` 
 
 ## CardUpgradeMaskDataBuilder
@@ -128,6 +128,7 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 * **Removed the leading _ in property names `ShowCancelOverride`, `ShowRewardFlowInEvent`, `CollectSFXCuename`, and `MerchantServiceIndex`.**
 * `NameKey` and `DescriptionKey` are now set automatically by DraftRewardID.
 * Added new property `Crystals`.
+* It is not required to call BuildAndRegister for this builder. Calling Build() will automatically register the DraftRewardData. This is to allow ease of use in using this builder within other builders.
 
 ## EnhancerDataBuilder
 
@@ -171,7 +172,7 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 
 * **Renamed `TooltipTitleKey` and `TooltipBodyKey` to `NameKey` and `DescriptionKey` respectively.**
 * **Property `RewardNodeID` now sets `NameKey` and `DescriptionKey`.**
-* **Renamed `RequiredClass` to `RequiredClassID` this is now the ID of the Clan. This was done to keep consistency across Builders.
+* **Renamed `RequiredClass` to `RequiredClassID`** this is now the ID of the Clan. This was done to keep consistency across Builders.
 * Added `UseFormattedOverrideTooltipTitle`, `DlcHellhorgedCrystalsCost`, and `RequiredDLC`
 
 ## RoomModifierDataBuilder
@@ -183,6 +184,14 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 * **Removed function `AddStartingStatusEffect`.** Just append to `ParamStatusEffects` instead.
 * **`ParamSubtype` now defaults to Subtype_None.**
 * Added `ParamCardUpgradeData` and `ParamCardUpgradeDataBuilder`.
+
+## ScenarioDataBuilder (and dependencies)
+
+* NEW
+
+## SinsDataBuilder
+
+* NEW
 
 ## SpChallengeDataBuilder
 
@@ -201,3 +210,7 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 
 * Removed the leading '_' from all Properties.
 * Added property `IsPyre`.
+
+## TrialDataBuilder
+
+* NEW
