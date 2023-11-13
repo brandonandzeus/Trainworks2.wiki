@@ -1,6 +1,6 @@
 # Switching from Trainworks V1 to Trainworks V2.
 
-If you already have code written for Trainworks prior to October 2023 or already have a mod written for Monster Train using Trainworks Modding Tools this page is for you. 
+If you already have code written for Trainworks prior to November 2023 or already have a mod written for Monster Train using Trainworks Modding Tools this page is for you. 
 
 ## Why switch?
 There have been a number of improvements (speed and design-wise) and bug fixes to the modding framework.
