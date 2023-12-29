@@ -81,4 +81,22 @@ public class TestPlugin : BaseUnityPlugin
 
 Confirm that this builds, then launch the game and confirm that it is detecting and loading your plugin; if it is, it'll say so in the console or log.
 
+## Configuring Bepinex (and Debugging)
+
+Bepinex is configurable; if you want to view console messages while your plugin loads for debugging, you can enable this in Bepinex's config file.
+This file should be located at `C:\Program Files (x86)\Steam\steamapps\workshop\content\1102190\2187468759\BepInEx\config` The first 3 directories may be different depending on where Steam is installed, so take note of this.
+
+Anywho, open Bepinex.cfg find this section and set it to True
+
+```
+## Enables showing a console for log output.
+# Setting type: Boolean
+# Default value: false
+Enabled = true
+```
+
+Now, when you run the game, a command prompt will also come up. Take care not to wildly click at the console while the game is loading. This sometimes causes the Game to freeze up for some reason. You won't see the internal Monster Train logs with this, so if you do something really incorrect, you won't notice until you look at the logs Shiny Shoe provides.
+
+To find the internal logs it should be located at  `<user>\AppData\LocalLow\Shiny Shoe\MonsterTrain` replacing user with *Drive:\Users\Username* in my case its `C:\Users\Brandon\AppData\LocalLow\Shiny Shoe\MonsterTrain` anywho the file logfile.log should contain these logging messages.
+
 Next: [Modding Tools](Modding-Tools)
