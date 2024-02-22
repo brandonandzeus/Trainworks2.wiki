@@ -1,19 +1,28 @@
 # Introduction
-Monster Train Modding API allows for the easy creation of Animated Custom Character, this guide will go over the following:
+
+_Note_ This tutorial is adopted from the older Trainworks. I am not familiar with the Software Described here and just paid someone for Spine Animations. So I will keep the information on Dragonbones up, but will be updating the after steps.
+
+Trainworks allows for the easy creation of Custom Animated Characters, this guide will go over the following:
 * Dragonbones Animation
 * Unity Engine Asset Bundling for Monster Train
 * Custom Character programming
+
+
 ## TLDR: Workflow
 For those familiar with an aspect of this guide, this TLDR will provide you with a quick synopsis of the workflow
-1. Open DragonBones and create an Animation, choosing the Animation name to be one of the following names: Idle, Attack, HitReact, Idle_Relentless, Spell, Death
-2. Once you completed one or more animations, export for Spine 3.3
+1. Open DragonBones and create an Animation, choosing the Animation name to be one of the following names: Idle, Attack, HitReact, Idle_Relentless, Spell, Death. (Note: most Monsters only use Idle, Attack, and HitReact animations, with the Death animation being rare. Idle_Relentless and Spell are for Flying Bosses.) The minimum requirement is just an Idle animation.
+2. Once you have completed one or more animations, export for **Spine 3.7.94**
 3. Import files into a Unity Project that contains the Spine.Unity Package 
 4. Create an AssetBundle containing a SkeletonAnimation GameObject and a Sprite for representing the Character, move it to your plugin folder
-5. Create a Project using MonsterTrainModdingAPI, create a CardDataBuilder and within the Card set up your Character
+5. Create a Project using Trainworks, create a CardDataBuilder and within the Card set up your Character
 6. Set the SpriteBundleLoadingInfo to have your asset bundles name as its first parameter and your Sprite name as the second parameter, use the third parameter if you intend to have your asset bundle kept in a sub-folder of your plugin folder, do the same with SkeletonDataBundleLoadingInfo except with your SkeletonAnimation's name as the second parameter.
 7. If you did everything right it should work!
+
+
 # Full Walkthrough
-## DragonBones
+## DragonBones (unverified)
+A note that this section may be out of date and that I the current maintainer have not followed these steps.
+
 ### Installation
 To begin, you need to Install Dragon Bones Pro v5.6.3, which can currently be found at https://docs.egret.com/dragonbones/en/index.html
 
@@ -24,7 +33,7 @@ Alternatively, you can purchase Spine Essential at http://esotericsoftware.com/ 
 For tutorials on the Usage of Dragon Bones Pro, Check out this video series: https://www.youtube.com/watch?v=GGD1jE2cpGM
 
 Some Notes:
-1. It is imperative that your Animation name is one of the Following: Idle, Attack, HitReact, Idle_Relentless, Spell, or Death. Your Animation will not play in-game if that is not one of your Animation names.
+1. It is imperative that your Animation name is one of the Following: Idle, Attack, HitReact, Idle_Relentless, Spell, or Death. Your Animation will not play in-game if that is not one of your Animation names. **Added note from the current maintainer** Idle, Attack, HitReact, and Death are the only animations used by Monsters in the game. Idle_Relentless and Spell is used for flying bosses.
 
 ![Make Sure It's Named like this](https://i.imgur.com/nRVhSwt.png)
 
