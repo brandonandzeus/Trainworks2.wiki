@@ -21,6 +21,7 @@
     * [Custom Triggers](Custom-Triggers)
   * Asset Tutorials
     * [Adding Assets](Adding-Assets)
+    * [Intro to Spine Animations / Recoloring Characters](Intro-to-Spine-Animations---Recoloring-characters)
     * [Animated Custom Character](Animated-Custom-Character)
   * Misc Tutorials
     * [Adding Custom Localization](Adding-Custom-Localization)
