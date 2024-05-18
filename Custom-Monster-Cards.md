@@ -355,6 +355,51 @@ new CardDataBuilder
 
 Same as always. Add a few of these to your deck and test the effect.
 
+## Unit essences
+
+As part of the TLD upgrade for Monster Train, Monsters can have Essences. These are simply a `CardUpgradeData` that gets applied to another unit when the unit is sacrificed at a Divine Temple. Recall from the tutorial on Custom Spell Cards, Icy Boost Specifically.
+
+All that's required is to define a `CardUpgradeData` with the upgrades to apply and then to set the `UnitSynthesisBuilder` property in your CharacterDataBuilder object. Ensure that the `LinkedPactDuplicateRarity` property is set to `CollectableRarity.Rare` to ensure the duplication costs at a Hellvent are consistent.
+
+So, to continue with Frost Fury, let's give it an essence, say Increase damage by 10 and give it a Harvest: Gain Regen 1 effect.
+
+```
+var synthesis = new CardUpgradeDataBuilder
+{
+    UpgradeID = TestPlugin.GUID + "_FrostFuryEssence",
+    UpgradeDescription = "+10[attack] and 'Harvest: Gain [regen] 1'"
+    BonusDamage = 10,
+    LinkedPactDuplicateRarity = CollectableRarity.Rare,
+    TriggerUpgradeBuilders =
+    {
+        new CharacterTriggerDataBuilder
+        {
+            TriggerID = TestPlugin.GUID + "_FrostFuryEssenceHarvest",
+            Trigger = CharacterTriggerData.Trigger.OnAnyUnitDeathOnFloor,
+            Description = "Gain <nobr>[regen] [effect0.status0.power]</nobr>",
+            EffectBuilders =
+            {
+                new CardEffectDataBuilder
+                {
+                    EffectStateType = typeof(CardEffectAddStatusEffect),
+                    TargetMode = TargetMode.Self,
+                    TargetTeamType = Team.Type.Monsters,
+                    ParamStatusEffects =
+                    {
+                        new StatusEffectStackData {statusId = VanillaStatusEffectIDs.Regen, count = 1},
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+Quick summary for any new stuff.
+
+- `UpgradeDescription`: CardUpgrades can have names and descriptions. This is usually used for ChampionUpgrades but is also required for Unit Essences. Remember that setting this field sets the localization for all languages. Also, please note that many substitution texts (the [effect0.status0.power] aren't used in essences, and the values are hardcoded). Only in effect itself do you not hardcode the numbers.
+- `LinkedPactDuplicateRarity`: This field controls the cost in Pact shards if you duplicate the card with the upgrade. Just remember to set it to CollectableRarity.Rare to keep the cost at 15 like other essences.
+
 ## Summary
 
 Congrats on reading until the end. This and the last tutorial should cover the most basic cards you can create. You should now know how to do the following.
@@ -364,6 +409,7 @@ Congrats on reading until the end. This and the last tutorial should cover the m
 3. How to make a monster with a trigger.
 4. How to make a morsel unit and modify the morsel pools.
 5. How to make a monster with a RoomModifier.
+6. How to add an Essence to a monster.
 
 Again with the [MonsterTrainGameData](https://github.com/brandonandzeus/MonsterTrainGameData/tree/main/CharacterData) repo and some research, there's no limit to what you can make here. Some additional things that Monsters can do that weren't covered here.
 
