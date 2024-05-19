@@ -1,4 +1,4 @@
-  * [Home](https://github.com/brandonandzeus/MonsterTrainModdingTemplate/wiki)
+  * [Home](https://github.com/brandonandzeus/Trainworks2/wiki)
   * Getting Setup
     * [Setting up a mod](Setting-up-a-mod)
     * [Modding Tools](Modding-Tools)
