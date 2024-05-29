@@ -173,7 +173,7 @@ There's a bit more data this time, but let's pick out the only part we are inter
 
 ### On Status Effects
 
-Status Effects are handled via the `CardEffectState` subclass, `CardEffectAddStatusEffect`. This CardEffectState class requires us to specify the status effect to add via `paramStatusEffects` You may notice that the word frostbite doesn't appear anywhere in the above blob of text. Status effects are specified via a `statusId`. Unfortunately, the statusId doesn't always match what's presented in-game. The statusId for Frostbite is called poison. To alleviate this issue, the framework provides constants with the statusId for each status effect. Lastly, CardEffectAddStatusEffect requires us to specify how much of that status effect to apply to the target. That is done by specifying a count along with the statusId to apply.
+Status Effects are handled via the `CardEffect` subclass, `CardEffectAddStatusEffect`. This CardEffect class requires us to specify the status effect to add via `paramStatusEffects` You may notice that the word frostbite doesn't appear anywhere in the above blob of text. Status effects are specified via a `statusId`. Unfortunately, the statusId doesn't always match what's presented in-game. The statusId for Frostbite is called poison. To alleviate this issue, the framework provides constants with the statusId for each status effect. Lastly, CardEffectAddStatusEffect requires us to specify how much of that status effect to apply to the target. That is done by specifying a count along with the statusId to apply.
 
 ### Builder classes
 
