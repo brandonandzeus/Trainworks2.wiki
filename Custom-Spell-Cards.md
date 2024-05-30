@@ -4,6 +4,8 @@ If you haven't yet, it's **highly recommended** that you at least read through t
 
 In this tutorial, we'll create several increasingly complex spell cards. For now, we'll add them to the Stygian Guard clan. Once we finish the custom clan tutorial, we'll move them into a new clan.
 
+**IMPORTANT** Ensure that you are have the using statements for `Trainworks.BuildersV2` and `Trainworks.ConstantsV2` these are the newer Trainworks API and are incompatible with the older API
+
 ## Not Horn Break
 
 The first spell we're going to make is Not Horn Break. It's a card that deals 5 damage and has the Piercing trait. It will also use fully custom (non-animated) art.
@@ -40,7 +42,7 @@ new CardDataBuilder
     {
         new CardTraitDataBuilder
         {
-            TraitStateType = VanillaCardTraitTypes.CardTraitIgnoreArmor
+            TraitStateType = typeof(CardTraitIgnoreArmor)
         }
     }
 }.BuildAndRegister();
