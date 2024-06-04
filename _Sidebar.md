@@ -18,7 +18,7 @@
       * [Monster Card with a Character Trigger](Custom-Monster-Cards#dragon-costume)
       * [Custom Morsels and the Morsel Card Pool](Custom-Monster-Cards#apple-morsel)
       * [Monster Card with a Room Modifier](Custom-Monster-Cards#frost-fury)
-      * [Adding an Essence to a Monster Card](Custom-Monster-Cards#unit-essences)
+      * [Unit Essences](Custom-Monster-Cards#unit-essences)
       * [Monster Card that spawns Monsters](Custom-Monster-Cards)
       * [Monster Card that adds Cards to Hand](Custom-Monster-Cards)
       * [Monster Card with a Scaling Effect](Custom-Monster-Cards)
