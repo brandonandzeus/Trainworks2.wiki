@@ -4,7 +4,6 @@
     * [Modding Tools](Modding-Tools)
     * [Using Harmony](Using-Harmony)
     * [Using the Modding Framework](Using-the-Trainworks-Modding-Tools)
-
   * [Anatomy of a Card](Anatomy-of-a-Card)
   * [Modifying an Existing Card](Modifying-an-Existing-Card)
   * [Custom Spell Cards](Custom-Spell-Cards)
