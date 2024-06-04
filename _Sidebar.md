@@ -12,7 +12,7 @@
       * [Card that applies Status Effects](Custom-Spell-Cards#give-everyone-armor)
       * [Card with a Scaling Effect and How to buff Units](Custom-Spell-Cards#give-everyone-armor)
       * [Card with a Trigger](Custom-Spell-Cards#pyre-sharpener)
-      * [Card that applies Upgrades to Units](Custom-Spell-Cards#pyre-sharpener)
+      * [Card that applies Upgrades to units](Custom-Spell-Cards#pyre-sharpener)
     * [Custom Monster Cards](Custom-Monster-Cards)
       * [Basic Monster Card w/ Subtype](Custom-Monster-Cards#blue-eyes-white-dragon)
       * [Monster Card with a Character Trigger](Custom-Monster-Cards#dragon-costume)
@@ -33,6 +33,14 @@
     * [Custom Room Modifiers](Custom-Room-Modifiers)
     * [Custom Relic Effects](Custom-Relic-Effects)
     * [Custom Triggers](Custom-Triggers)
+  * Reference
+    * [Base game CardEffect subclasses](Base-Game-CardEffects)
+    * [Base game RelicEffect subclasses](Base-Game-RelicEffects)
+    * [Base game CardTrait subclasses](Base-Game-CardTraits)
+    * [Base game RoomModifier subclasses](Base-Game-RoomModifiers)
+    * [Base game CardTriggerEffect subclasses](Base-Game-CardTriggerEffects)
+    * [Base game TrackedValues](Base-Game-TrackedValues)
+    * [Trainworks Custom Effects reference](Trainworks-CustomEffects)
   * Asset Tutorials
     * [Adding Assets](Adding-Assets)
     * [Intro to Spine Animations / Recoloring Characters](Intro-to-Spine-Animations---Recoloring-characters)
