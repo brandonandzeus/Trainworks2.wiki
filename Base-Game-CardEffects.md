@@ -87,3 +87,8 @@
   * ParamAdditionalCharacterData: Another CharacterData to spawn.
   * ParamInt: Number of the units specified to summon.
   * ParamBool: If true Do not copy the Card's upgrades onto spawned units (Bog Chrysalis / Legion of Wax Essence spawns a basic unit). If false Do copy the Card's upgrades onto spawned units (ex. Bog Chrysalis Hatch / Legion of Wax Extinguish). 
+
+## CardEffectSynergizeStatusEffects
+  The Apex Imp effect. This card effect checks the number of stacks of a specific status that have been added. Then adds the same amount of another status effect. This effect can only synergize two status effects, if one wanted to synergize multiple status effects a custom effect must be written as this effect clears the internal bookkeeping that makes this card effect works.
+
+  * ParamStatusEffects: **Must be a list of size two**. Entry 0 is the status effect to check. Entry 1 will be the status effect to give in response.
