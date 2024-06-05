@@ -48,6 +48,13 @@
 ## CardEffectAddTempSwapStats
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
 
+## CardEffectAdjustMaxHealth
+  Card effect that adjusts the max hp of a unit. This is temporary so if the unit dies the max health is reset. To adjust the max health for the rest of the battle apply a CardUpgrade to the unit instead with CardEffectAddTempCardUpgradeToUnits.
+
+Many awoken units that spawn with extra hp make use of this card effect.
+  
+  * ParamInt: Amount of maximum hp to add.
+
 ## CardEffectDamage
   The most basic of CardEffects. Deals damage.
 
@@ -86,6 +93,11 @@
 
   * ParamStatusEffects: **Must be size 1**. The status effect and number of stacks to remove.
   * [Optional] TargetCharacterSubtype: Can restrict targets to those having the subtype given. (Defaults to the None Subtype which matches all targets).
+
+## CardEffectRemoveStatusEffectPerCorrupt
+The egg card effect. This effect removes stacks of a specific status effect based on the number of Charged Echoes (named Corruption in the codebase) on the floor. This effect also removes Charged Echoes on the floor based on the number of Shell removed.
+
+ * ParamStatusEffects: **Must be sized 1**. A Status Effect Stack Data containing the status to remove. The count param is ignored.
 
 ## CardEffectSpawnMonster
   Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
