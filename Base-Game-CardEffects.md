@@ -1,5 +1,16 @@
 # Base Game CardEffects Reference
 
+## CardEffectAddBattleCard
+  Card effect that creates and cards from a card pool to a Card Pile potentially applying a CardUpgrade to the cards added. The card lasts for the current combat.
+
+  * ParamInt: CardPile enum value. Where to add the card. (Sensible values DeckPile = 0, DiscardPile = 1, ExhaustedPile = 2, HandPile = 3, DeckPileTop = 5, DeckPileRandom = 7, EatenPile = 8).
+  * AdditionalParamInt: Number of cards to add (Default 1).
+  * ParamCardPool: CardPool to pick cards from.
+  * ParamCardUpgrade: Optional CardUpgrade to apply to generated cards.
+  * [Optional] FilterBasedOnMainSubClass: Filter cards out of the card pool that don't match the current Clan Combo.
+  * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
+  * [Optional] IgnoreTempModifiersFromSource: If set only copies permanent upgrades from the card.
+
 ## CardEffectAddStatusEffect
   Another basic CardEffect. Applies a status effect.
 
@@ -42,6 +53,12 @@
   * [Optional] Multiply Base Damage based on status effects (Must be used part of a CharacterTrigger)
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Base Damage is multiplied by the triggered Character's number of status effects stacks of the status provided.
+
+## CardEffectDraw
+  A card effect that draws cards.
+
+  * ParamInt: Number of cards to draw. Can be -1 to draw to maximum hand size.
+
 
 ## CardEffectHeal
   The most basic of CardEffects. Heals a Character.
