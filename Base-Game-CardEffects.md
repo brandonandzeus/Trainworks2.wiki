@@ -132,6 +132,10 @@
      * ParamInt: Amount of Charged Echoes to remove.
 
 ## CardEffectAdjustEnergy
+  Adjusts the amount of ember for the current turn (or next turn) depending on when this effect fires.
+If the current combat phase is MonsterTurn the ember is immediately given otherwise it is given the next turn.
+
+  * ParamInt: Amount of energy to add or remove.
 
 ## CardEffectAdjustMaxHealth
   Card effect that adjusts the max hp of a unit. This is temporary so if the unit dies the max health is reset. To adjust the max health for the rest of the battle apply a CardUpgrade to the unit instead with CardEffectAddTempCardUpgradeToUnits.
@@ -146,6 +150,9 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Amount of space to add if positive or remove if negative.
 
 ## CardEffectAdjustRoomMaxCorruption
+  Increases (or decreases) the maximum amount of Charged Echoes that can be saved on a floor.
+
+  * ParamInt: Amount to increase the maximum amount of Charged Echoes by.
 
 ## CardEffectBuffDamage
   This is a card effect that adjusts a unit's attack damage. It is a temporary buff. This card effect should not be used on Monsters since the effects are temporary and will reset when the unit dies. This effect is used mainly to adjust the stats of enemy units or the Pyre's stats. A good example is Living Armor's (Ring 7 boss) Revenge: +1 Attack trigger. If you need to buff a monster's attack, CardEffectAddTempCardUpgradeToUnits can be used.
@@ -153,6 +160,9 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Amount of attack damage to add (or subtract).
 
 ## CardEffectBuffMaxHealth
+  Gives a unit a buff to max health and increasing their hp by the same amount. Again temporary buff to maxhp that is gone when the unit dies. This is only used for enemy units.
+
+  * ParamInt: **Must be positive** Amount of maxhp to give.
 
 ## CardEffectBump
   Move units up and down floors with this card effect. This doesn't work on units with the immobile status effect.
@@ -160,8 +170,12 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Positive to move up num floors. Negative to move down num floors.
 
 ## CardEffectChooseDiscard
+  Allows a player to choose and discard a card from their hand. No popup occurs if the user only has one card. **Warning** Since this effect blocks for user input, you won't be able to have any card effects that run after to query what the discarded card was. You will need a custom version of this effect if that's what you want.
 
 ## CardEffectCopyUnits
+  A card effect that only copies Monsters. The copied unit gains Cardless.
+
+  * ParamInt: number of copies.
 
 ## CardEffectDamage
   The most basic of CardEffects. Deals damage.
@@ -179,6 +193,9 @@ Many awoken units that spawn with extra hp make use of this card effect.
       * StatusEffectStackMultiplier: Base Damage is multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectDespawnCharacter
+  Despawns a character with a counter. Mainly used by Daedalus's Explosives, Archus's Darkshards, and the Collector. Removes the unit from the train silently.
+
+  * ParamInt: Initial counter, each time this effect is ran decreases the counter by 1. When it drops to below 0 the unit is despawned.
 
 ## CardEffectDiscardHand
   Discards your entire hand (potentially moving discarded cards to the Consume Pile). The implementation of this card effect discards each card in your hand one by one. This card effect also stores the number of cards consumed.
@@ -191,6 +208,15 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Number of cards to draw. Can be -1 to draw to maximum hand size.
 
 ## CardEffectDrawAdditionalNextTurn
+  A card effect that increases card draw next turn.
+
+  1. Increase or decrease card draw.
+     * ParamInt: The adjustment value positive increases card draw, negative decreases card draw. (Note that you will still draw a banner unit if it is 0 if there are still banner units left in the deck).
+  2. Randomly increase or decrease card draw with a range
+     * UseIntRange: true
+     * ParamMinInt: Minimum amount
+     * ParamMaxInt: Maximum amount
+     * ParamMultiplier: Multiplier
 
 ## CardEffectDrawType
   Like CardEffectDraw, it attempts to draw cards of a specific type. It will also pick a card out of the discard if no cards matching the type exist in the DrawPile.
@@ -199,6 +225,19 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
 
 ## CardEffectEnchant
+  Sets up an Enchanter effect. An Enchanter is a unit that gives a temporary status effect to units on the same floor. If the unit is killed or the other units are moved from the floor, they lose the status effect given to them by the enchanter. Note that this effect should be placed in a CharacterTrigger of type `AfterSpawnEnchant`. Note that if the status effect given is stackable if additional units are spawned (moved) onto the floor all units will receive an additional stack of the enchanter's status effect (This may not be intended depending on your needs).
+
+The parameters of this effect are the same as [CardEffectAddStatusEffect](#cardeffectaddstatuseffect)
+
+  1. Applies a status effect.
+    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  2. Applies a random status effect from a list
+    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
+      * UseStatusEffectStackMultipler: True
+      * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectFeederRules
 
