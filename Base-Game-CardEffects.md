@@ -1,5 +1,21 @@
 # Base Game CardEffects Reference
 
+## CardEffectAddTempSwapStats
+  Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
+
+## CardEffectAddStatusEffect
+  Another basic CardEffect. Applies a status effect.
+
+  1. Applies a status effect.
+    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  2. Applies a random status effect from a list
+    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
+      * UseStatusEffectStackMultipler: True
+      * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
+
 ## CardEffectDamage
   The most basic of CardEffects. Deals damage.
 
