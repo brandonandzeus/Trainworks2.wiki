@@ -70,6 +70,9 @@
   * [Optional] IgnoreTempModifiersFromSource: If set only copies permanent upgrades from the card.
 
 ## CardEffectAddPermanentCorruption
+  Adds a permanent Charged Echoes (Corruption) to the floor.
+
+  * ParamInt: Number of permanent Charged Echoes to add to the floor.
 
 ## CardEffectAddRunCard
   Card effect that creates and adds a single card from a card pool to a Card Pile. Regardless of the "CardPile" ParamInt setting, the card is added to the deck permanently for the rest of the run.
@@ -113,6 +116,20 @@
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
 
 ## CardEffectAdjustCorruption
+  Sets the amount of Charged Echoes on the floor. Potentially adding or subtracting charged echoes.
+
+  1. Fill the floor with Charged Echoes to the Maximum
+     * ParamBool: True
+     * ParamInt: any negative value
+  2. Add Charged Echoes onto the floor
+     * ParamBool: True
+     * ParamInt: Amount of Charged Echoes to add.
+  3. Remove all Charged Echoes from the floor
+     * ParamBool: False
+     * ParamInt: any negative value
+  4. Remove Charged Echoes from the floor
+     * ParamBool: False
+     * ParamInt: Amount of Charged Echoes to remove.
 
 ## CardEffectAdjustEnergy
 
@@ -164,6 +181,9 @@ Many awoken units that spawn with extra hp make use of this card effect.
 ## CardEffectDespawnCharacter
 
 ## CardEffectDiscardHand
+  Discards your entire hand (potentially moving discarded cards to the Consume Pile). The implementation of this card effect discards each card in your hand one by one. This card effect also stores the number of cards consumed.
+
+  * ParamInt: CardEffectDiscardHand.DiscardMode enum value. (Discard = 0, Consume = 1)
 
 ## CardEffectDraw
   A card effect that draws cards.
