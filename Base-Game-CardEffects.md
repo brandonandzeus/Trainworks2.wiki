@@ -33,6 +33,11 @@
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
+## CardEffectAddTempCardUpgradeToCardsInHand
+ A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning** this card effect can not be present in a Character's trigger effects.
+
+  * ParamCardUpgradeData: Card Upgrade to apply.
+
 ## CardEffectAddTempCardUpgradeToNextDrawnCard
  A card effect that applies a CardUpgrade to the next drawn card. This effect must be paired with CardEffectDrawType or a similar card effect which draws cards.
 
