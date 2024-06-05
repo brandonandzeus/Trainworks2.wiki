@@ -1,30 +1,61 @@
 # Base Game CardEffects Reference
 
   * [CardEffectAddBattleCard](#cardeffectaddbattlecard)
+  * [CardEffectAddPermanentCorruption](#cardeffectaddpermanentcorruption)
   * [CardEffectAddRunCard](#cardeffectaddruncard)
   * [CardEffectAddStatusEffect](#cardeffectaddstatuseffect)
   * [CardEffectAddTempCardUpgradeToCardsInHand](#cardeffectaddtempcardupgradetocardsinhand)
   * [CardEffectAddTempCardUpgradeToNextDrawnCard](#cardeffectaddtempcardupgradetonextdrawncard)
   * [CardEffectAddTempCardUpgradeToUnits](#cardeffectaddtempcardupgradetounits)
   * [CardEffectAddTempSwapStats](#cardeffectaddtempswapstats)
+  * [CardEffectAdjustCorruption](#cardeffectadjustcorruption)
+  * [CardEffectAdjustEnergy](#cardeffectadjustenergy)
   * [CardEffectAdjustMaxHealth](#cardeffectadjustmaxhealth)
   * [CardEffectAdjustRoomCapacity](#cardeffectadjustroomcapacity)
+  * [CardEffectAdjustRoomMaxCorruption](#cardeffectadjustroommaxcorruption)
   * [CardEffectBuffDamage](#cardeffectbuffdamage)
+  * [CardEffectBuffMaxHealth](#cardeffectbuffmaxhealth)
   * [CardEffectBump](#cardeffectbump)
+  * [CardEffectChooseDiscard](#cardeffectchoosediscard)
+  * [CardEffectCopyUnits](#cardeffectcopyunits)
   * [CardEffectDamage](#cardeffectdamage)
+  * [CardEffectDespawnCharacter](#cardeffectdespawncharacter)
+  * [CardEffectDiscardHand](#cardeffectdiscardhand)
   * [CardEffectDraw](#cardeffectdraw)
+  * [CardEffectDrawAdditionalNextTurn](#cardeffectdrawadditionalnextturn)
   * [CardEffectDrawType](#cardeffectdrawtype)
-  * [CardEffectFloorRearrange](#cardeffectfloorrearrange)
+  * [CardEffectEnchant](#cardeffectenchant)
+  * [CardEffectFeederRules](#cardeffectfeederrules)
+  * [CardEffectFreezeCard](#cardeffectfreezecard)
   * [CardEffectFreezeRandomCard](#cardeffectfreezerandomcard)
+  * [CardEffectFloorRearrange](#cardeffectfloorrearrange)
+  * [CardEffectGainEnergy](#cardeffectgainenergy)
+  * [CardEffectGainEnergyEveryTurn](#cardeffectgainenergyeveryturn)
+  * [CardEffectGainEnergyNextTurn](#cardeffectgainenergynextturn)
   * [CardEffectHeal](#cardeffectheal)
+  * [CardEffectHealAndDamageRelative](#cardeffecthealanddamagerelative)
   * [CardEffectHealTrain](#cardeffecthealtrain)
-  * [CardEffectKill](#cardeffectkill)
+  * [CardEffectKill.](#cardeffectkill)
+  * [CardEffectModifyCardCost](#cardeffectmodifycardcost)
+  * [CardEffectModifyInkVariable](#cardeffectmodifyinkvariable)
+  * [CardEffectMultiplyAllPositiveStatusEffects](#cardeffectmultiplyallpositivestatuseffects)
+  * [CardEffectMultiplyStatusEffect](#cardeffectmultiplystatuseffect)
+  * [CardEffectNULL](#cardeffectnull)
+  * [CardEffectPlayUnitTrigger](#cardeffectplayunittrigger)
+  * [CardEffectRandomDiscard](#cardeffectrandomdiscard)
+  * [CardEffectRecruit](#cardeffectrecruit)
+  * [CardEffectRecursion](#cardeffectrecursion)
+  * [CardEffectRemoveAllStatusEffects](#cardeffectremoveallstatuseffects)
   * [CardEffectRemoveStatusEffect](#cardeffectremovestatuseffect)
   * [CardEffectRemoveStatusEffectPerCorrupt](#cardeffectremovestatuseffectpercorrupt)
+  * [CardEffectReplayTrigger](#cardeffectreplaytrigger)
+  * [CardEffectRewardCards](#cardeffectrewardcards)
+  * [CardEffectRewardGold](#cardeffectrewardgold)
   * [CardEffectSacrifice](#cardeffectsacrifice)
+  * [CardEffectSpawnHero](#cardeffectspawnhero)
   * [CardEffectSpawnMonster](#cardeffectspawnmonster)
   * [CardEffectSynergizeStatusEffects](#cardeffectsynergizestatuseffects)
-
+  * [CardEffectTransferAllStatusEffects](#cardeffecttransferallstatuseffects)
 
 ## CardEffectAddBattleCard
   Card effect that creates and add cards from a card pool to a Card Pile potentially applying a CardUpgrade to the cards added. The card lasts for the current combat.
@@ -37,6 +68,8 @@
   * [Optional] FilterBasedOnMainSubClass: Filter cards out of the card pool that don't match the current Clan Combo.
   * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
   * [Optional] IgnoreTempModifiersFromSource: If set only copies permanent upgrades from the card.
+
+## CardEffectAddPermanentCorruption
 
 ## CardEffectAddRunCard
   Card effect that creates and adds a single card from a card pool to a Card Pile. Regardless of the "CardPile" ParamInt setting, the card is added to the deck permanently for the rest of the run.
@@ -79,6 +112,10 @@
 ## CardEffectAddTempSwapStats
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
 
+## CardEffectAdjustCorruption
+
+## CardEffectAdjustEnergy
+
 ## CardEffectAdjustMaxHealth
   Card effect that adjusts the max hp of a unit. This is temporary so if the unit dies the max health is reset. To adjust the max health for the rest of the battle apply a CardUpgrade to the unit instead with CardEffectAddTempCardUpgradeToUnits.
 
@@ -91,15 +128,23 @@ Many awoken units that spawn with extra hp make use of this card effect.
 
   * ParamInt: Amount of space to add if positive or remove if negative.
 
+## CardEffectAdjustRoomMaxCorruption
+
 ## CardEffectBuffDamage
   This is a card effect that adjusts a unit's attack damage. It is a temporary buff. This card effect should not be used on Monsters since the effects are temporary and will reset when the unit dies. This effect is used mainly to adjust the stats of enemy units or the Pyre's stats. A good example is Living Armor's (Ring 7 boss) Revenge: +1 Attack trigger. If you need to buff a monster's attack, CardEffectAddTempCardUpgradeToUnits can be used.
 
   * ParamInt: Amount of attack damage to add (or subtract).
 
+## CardEffectBuffMaxHealth
+
 ## CardEffectBump
   Move units up and down floors with this card effect. This doesn't work on units with the immobile status effect.
 
   * ParamInt: Positive to move up num floors. Negative to move down num floors.
+
+## CardEffectChooseDiscard
+
+## CardEffectCopyUnits
 
 ## CardEffectDamage
   The most basic of CardEffects. Deals damage.
@@ -116,10 +161,16 @@ Many awoken units that spawn with extra hp make use of this card effect.
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Base Damage is multiplied by the triggered Character's number of status effects stacks of the status provided.
 
+## CardEffectDespawnCharacter
+
+## CardEffectDiscardHand
+
 ## CardEffectDraw
   A card effect that draws cards.
 
   * ParamInt: Number of cards to draw. Can be -1 to draw to maximum hand size.
+
+## CardEffectDrawAdditionalNextTurn
 
 ## CardEffectDrawType
   Like CardEffectDraw, it attempts to draw cards of a specific type. It will also pick a card out of the discard if no cards matching the type exist in the DrawPile.
@@ -127,14 +178,25 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Number of cards to draw.
   * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
 
+## CardEffectEnchant
+
+## CardEffectFeederRules
+
+## CardEffectFreezeCard
+
 ## CardEffectFreezeRandomCard
   Freezes a random card in your hand by applying `CardTraitFreeze` to the card. Note freezing a card is different from Permafrost. Freeze is temporary until the card is played. Permafrost is permanent for the rest of the fight (Permafrost adds Freeze when the card is drawn). This effect will not freeze Blights, Scourges, or an already Frozen card.
-
 
 ## CardEffectFloorRearrange
   This one used to be the signature effect of Railbeater, but now known as the Pushback Talos effect. Rearrange the target within the floor pulling them to the front or back with this card effect. This does not affect Flying Bosses or characters with the immobile status effect.
 
   * ParamInt: (if 0) - Push to front. (if 1) Push to back.
+
+## CardEffectGainEnergy
+
+## CardEffectGainEnergyEveryTurn
+
+## CardEffectGainEnergyNextTurn
 
 ## CardEffectHeal
   The most basic of CardEffects. Heals a Character.
@@ -148,6 +210,8 @@ Many awoken units that spawn with extra hp make use of this card effect.
       * ParamMaxInt: Maximum Random Damage
       * ParamMultiplier: Multiplier
 
+## CardEffectHealAndDamageRelative
+
 ## CardEffectHealTrain
   Simply heals the Pyre.
 
@@ -155,6 +219,26 @@ Many awoken units that spawn with extra hp make use of this card effect.
 
 ## CardEffectKill.
   Simply kills a unit. This is different from CardEffectSacrifice in that the latter requires a target sacrifice in order for the card to be playable. This card effect doesn't have any restrictions.
+
+## CardEffectModifyCardCost
+
+## CardEffectModifyInkVariable
+
+## CardEffectMultiplyAllPositiveStatusEffects
+
+## CardEffectMultiplyStatusEffect
+
+## CardEffectNULL
+
+## CardEffectPlayUnitTrigger
+
+## CardEffectRandomDiscard
+
+## CardEffectRecruit
+
+## CardEffectRecursion
+
+## CardEffectRemoveAllStatusEffects
 
 ## CardEffectRemoveStatusEffect
   Removes stacks of a **single** status effect.
@@ -167,11 +251,19 @@ The egg card effect. This effect removes stacks of a specific status effect base
 
  * ParamStatusEffects: **Must be sized 1**. A Status Effect Stack Data containing the status to remove. The count param is ignored.
 
+## CardEffectReplayTrigger
+
+## CardEffectRewardCards
+
+## CardEffectRewardGold
+
 ## CardEffectSacrifice
   When specified in a Card requires a valid sacrifice to play the card. This card effect kills one or more units. This CardEffect is a Fake CardTrait adding the text Sacrifice <Subtype> to the top of the card.
 
   * ParamBool: Do not fully remove the unit. (Seems to be set for Egg units' hatch effect).
   * ParamSubtype: Filter targets based on their subtype. If the unit's subtypes doesn't include the specified subtype it is removed from the list of targets.
+
+## CardEffectSpawnHero
 
 ## CardEffectSpawnMonster
   Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
@@ -187,3 +279,5 @@ The egg card effect. This effect removes stacks of a specific status effect base
   The Apex Imp effect. This card effect checks the number of stacks of a specific status that have been added. Then adds the same amount of another status effect. This effect can only synergize two status effects, if one wanted to synergize multiple status effects a custom effect must be written as this effect clears the internal bookkeeping that makes this card effect works.
 
   * ParamStatusEffects: **Must be a list of size two**. Entry 0 is the status effect to check. Entry 1 will be the status effect to give in response.
+
+## CardEffectTransferAllStatusEffects
