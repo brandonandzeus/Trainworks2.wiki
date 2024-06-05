@@ -90,6 +90,11 @@ Many awoken units that spawn with extra hp make use of this card effect.
 
   * ParamInt: Number of cards to draw. Can be -1 to draw to maximum hand size.
 
+## CardEffectDrawType
+  Like CardEffectDraw, it attempts to draw cards of a specific type. It will also pick a card out of the discard if no cards matching the type exist in the DrawPile.
+
+  * ParamInt: Number of cards to draw.
+  * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
 
 ## CardEffectHeal
   The most basic of CardEffects. Heals a Character.
