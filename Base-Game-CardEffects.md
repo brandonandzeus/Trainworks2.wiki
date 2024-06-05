@@ -88,6 +88,11 @@ Many awoken units that spawn with extra hp make use of this card effect.
       * ParamMaxInt: Maximum Random Damage
       * ParamMultiplier: Multiplier
 
+## CardEffectHealTrain
+  Simply heals the Pyre.
+
+ * ParamInt: Base amount of Pyre health to add.
+
 ## CardEffectRemoveStatusEffect
   Removes stacks of a **single** status effect.
 
