@@ -1,5 +1,30 @@
 # Base Game CardEffects Reference
 
+  * [CardEffectAddBattleCard](#cardeffectaddbattlecard)
+  * [CardEffectAddRunCard](#cardeffectaddruncard)
+  * [CardEffectAddStatusEffect](#cardeffectaddstatuseffect)
+  * [CardEffectAddTempCardUpgradeToCardsInHand](#cardeffectaddtempcardupgradetocardsinhand)
+  * [CardEffectAddTempCardUpgradeToNextDrawnCard](#cardeffectaddtempcardupgradetonextdrawncard)
+  * [CardEffectAddTempCardUpgradeToUnits](#cardeffectaddtempcardupgradetounits)
+  * [CardEffectAddTempSwapStats](#cardeffectaddtempswapstats)
+  * [CardEffectAdjustMaxHealth](#cardeffectadjustmaxhealth)
+  * [CardEffectAdjustRoomCapacity](#cardeffectadjustroomcapacity)
+  * [CardEffectBuffDamage](#cardeffectbuffdamage)
+  * [CardEffectBump](#cardeffectbump)
+  * [CardEffectDamage](#cardeffectdamage)
+  * [CardEffectDraw](#cardeffectdraw)
+  * [CardEffectDrawType](#cardeffectdrawtype)
+  * [CardEffectFloorRearrange](#cardeffectfloorrearrange)
+  * [CardEffectHeal](#cardeffectheal)
+  * [CardEffectHealTrain](#cardeffecthealtrain)
+  * [CardEffectKill.](#cardeffectkill)
+  * [CardEffectRemoveStatusEffect](#cardeffectremovestatuseffect)
+  * [CardEffectRemoveStatusEffectPerCorrupt](#cardeffectremovestatuseffectpercorrupt)
+  * [CardEffectSacrifice](#cardeffectsacrifice)
+  * [CardEffectSpawnMonster](#cardeffectspawnmonster)
+  * [CardEffectSynergizeStatusEffects](#cardeffectsynergizestatuseffects)
+
+
 ## CardEffectAddBattleCard
   Card effect that creates and add cards from a card pool to a Card Pile potentially applying a CardUpgrade to the cards added. The card lasts for the current combat.
 
