@@ -1,15 +1,24 @@
 # Base Game CardEffects Reference
 
 ## CardEffectAddBattleCard
-  Card effect that creates and cards from a card pool to a Card Pile potentially applying a CardUpgrade to the cards added. The card lasts for the current combat.
+  Card effect that creates and add cards from a card pool to a Card Pile potentially applying a CardUpgrade to the cards added. The card lasts for the current combat.
 
   * ParamInt: CardPile enum value. Where to add the card. (Sensible values DeckPile = 0, DiscardPile = 1, ExhaustedPile = 2, HandPile = 3, DeckPileTop = 5, DeckPileRandom = 7, EatenPile = 8).
   * AdditionalParamInt: Number of cards to add (Default 1).
   * ParamCardPool: CardPool to pick cards from.
   * ParamCardUpgrade: Optional CardUpgrade to apply to generated cards.
+  * ParamCardFilter: Optional CardUpgradeMaskData to filter out cards from the card pool.
   * [Optional] FilterBasedOnMainSubClass: Filter cards out of the card pool that don't match the current Clan Combo.
   * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
   * [Optional] IgnoreTempModifiersFromSource: If set only copies permanent upgrades from the card.
+
+## CardEffectAddBattleCard
+  Card effect that creates and adds a single card from a card pool to a Card Pile. Regardless of the "CardPile" ParamInt setting, the card is added to the deck permanently for the rest of the run.
+
+  * ParamInt: CardPile enum value. Where to add the card. (Sensible values DeckPile = 0, DiscardPile = 1, ExhaustedPile = 2, HandPile = 3, DeckPileTop = 5, DeckPileRandom = 7, EatenPile = 8).
+  * ParamCardPool: CardPool to pick cards from.
+  * ParamCardFilter: CardUpgradeMaskData to filter out cards from the card pool.
+  * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
 
 ## CardEffectAddStatusEffect
   Another basic CardEffect. Applies a status effect.
