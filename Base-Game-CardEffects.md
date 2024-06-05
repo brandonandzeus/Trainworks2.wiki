@@ -13,6 +13,13 @@
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
+## CardEffectAddTempCardUpgradeToUnits
+  A Basic card effect that applies a CardUpgrade to Units. The CardUpgrade lasts the rest of battle.
+
+  * ParamCardUpgradeData: Card Upgrade to apply. (Note that the integral fields and StatusEffectUpgrades should only be set).
+    That is BonusDamage, BonusHP, CostReduction, XCostReduction, BonusHeal, BonusSize, and StatusEffectUpgrades.
+    During combat, applying an upgrade with any other parameters set will break the game as those fields (ex. CharacterTriggers) aren't cached. A CustomEffect that sets ApplyInPreviewMode = false and applies the upgrade can be a workaround.
+
 ## CardEffectAddTempSwapStats
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
 
@@ -53,7 +60,6 @@
   Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
   If present in a Character's Triggers the Monsters spawned will be given the Cardless status effect.
   If TargetMode set to DropTargetCharacter will spawn the Character in the front of the room unless this effect is in an Extinguish trigger in which case it will spawn in the same location as the Character dying.
-
 
   * ParamCharacterData: CharacterData to spawn.
   * ParamAdditionalCharacterData: Another CharacterData to spawn.
