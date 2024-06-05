@@ -101,6 +101,11 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Number of cards to draw.
   * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
 
+## CardEffectFloorRearrange
+  This one used to be the signature effect of Railbeater, but now known as the Pushback Talos effect. Rearrange the target within the floor pulling them to the front or back with this card effect.
+
+  * ParamInt: (if 0) - Push to front. (if 1) Push to back.
+
 ## CardEffectHeal
   The most basic of CardEffects. Heals a Character.
 
