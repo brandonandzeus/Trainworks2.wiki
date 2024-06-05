@@ -99,6 +99,11 @@ The egg card effect. This effect removes stacks of a specific status effect base
 
  * ParamStatusEffects: **Must be sized 1**. A Status Effect Stack Data containing the status to remove. The count param is ignored.
 
+## CardEffectSacrifice
+  Simply kills a unit.
+
+  * ParamBool: Do not fully remove the unit. (Seems to be set for Egg units' hatch effect).
+
 ## CardEffectSpawnMonster
   Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
   If present in a Character's Triggers the Monsters spawned will be given the Cardless status effect.
