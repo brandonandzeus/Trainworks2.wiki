@@ -1,8 +1,5 @@
 # Base Game CardEffects Reference
 
-## CardEffectAddTempSwapStats
-  Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
-
 ## CardEffectAddStatusEffect
   Another basic CardEffect. Applies a status effect.
 
@@ -15,6 +12,9 @@
   * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
+
+## CardEffectAddTempSwapStats
+  Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
 
 ## CardEffectDamage
   The most basic of CardEffects. Deals damage.
@@ -48,3 +48,14 @@
 
   * ParamStatusEffects: **Must be size 1**. The status effect and number of stacks to remove.
   * [Optional] TargetCharacterSubtype: Can restrict targets to those having the subtype given. (Defaults to the None Subtype which matches all targets).
+
+## CardEffectSpawnMonster
+  Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
+  If present in a Character's Triggers the Monsters spawned will be given the Cardless status effect.
+  If TargetMode set to DropTargetCharacter will spawn the Character in the front of the room unless this effect is in an Extinguish trigger in which case it will spawn in the same location as the Character dying.
+
+
+  * ParamCharacterData: CharacterData to spawn.
+  * ParamAdditionalCharacterData: Another CharacterData to spawn.
+  * ParamInt: Number of the units specified to summon.
+  * ParamBool: If true Do not copy the Card's upgrades onto spawned units (Bog Chrysalis / Legion of Wax Essence spawns a basic unit). If false Do copy the Card's upgrades onto spawned units (ex. Bog Chrysalis Hatch / Legion of Wax Extinguish). 
