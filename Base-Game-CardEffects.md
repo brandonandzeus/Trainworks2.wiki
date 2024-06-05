@@ -227,18 +227,13 @@ Many awoken units that spawn with extra hp make use of this card effect.
 ## CardEffectEnchant
   Sets up an Enchanter effect. An Enchanter is a unit that gives a temporary status effect to units on the same floor. If the unit is killed or the other units are moved from the floor, they lose the status effect given to them by the enchanter. Note that this effect should be placed in a CharacterTrigger of type `AfterSpawnEnchant`. Note that if the status effect given is stackable if additional units are spawned (moved) onto the floor all units will receive an additional stack of the enchanter's status effect (This may not be intended depending on your needs).
 
-The parameters of this effect are the same as [CardEffectAddStatusEffect](#cardeffectaddstatuseffect)
-
   1. Applies a status effect.
-
-    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   2. Applies a random status effect from a list
-
-    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
-
-  * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
+      * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  * [Optional] Multiply Status Effect Stacks added based on status effects.
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
