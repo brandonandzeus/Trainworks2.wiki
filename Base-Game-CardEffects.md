@@ -65,6 +65,11 @@ Many awoken units that spawn with extra hp make use of this card effect.
 
   * ParamInt: Amount of attack damage to add (or subtract).
 
+## CardEffectBump
+  Move units up and down floors with this card effect.
+
+  * ParamInt: Positive to move up num floors. Negative to move down num floors.
+
 ## CardEffectDamage
   The most basic of CardEffects. Deals damage.
 
