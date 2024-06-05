@@ -71,7 +71,7 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Amount of attack damage to add (or subtract).
 
 ## CardEffectBump
-  Move units up and down floors with this card effect.
+  Move units up and down floors with this card effect. This doesn't work on units with the immobile status effect.
 
   * ParamInt: Positive to move up num floors. Negative to move down num floors.
 
@@ -102,7 +102,7 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
 
 ## CardEffectFloorRearrange
-  This one used to be the signature effect of Railbeater, but now known as the Pushback Talos effect. Rearrange the target within the floor pulling them to the front or back with this card effect.
+  This one used to be the signature effect of Railbeater, but now known as the Pushback Talos effect. Rearrange the target within the floor pulling them to the front or back with this card effect. This does not affect Flying Bosses or characters with the immobile status effect.
 
   * ParamInt: (if 0) - Push to front. (if 1) Push to back.
 
