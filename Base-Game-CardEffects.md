@@ -15,9 +15,10 @@
   * [CardEffectDraw](#cardeffectdraw)
   * [CardEffectDrawType](#cardeffectdrawtype)
   * [CardEffectFloorRearrange](#cardeffectfloorrearrange)
+  * [CardEffectFreezeRandomCard](#cardeffectfreezerandomcard)
   * [CardEffectHeal](#cardeffectheal)
   * [CardEffectHealTrain](#cardeffecthealtrain)
-  * [CardEffectKill.](#cardeffectkill)
+  * [CardEffectKill](#cardeffectkill)
   * [CardEffectRemoveStatusEffect](#cardeffectremovestatuseffect)
   * [CardEffectRemoveStatusEffectPerCorrupt](#cardeffectremovestatuseffectpercorrupt)
   * [CardEffectSacrifice](#cardeffectsacrifice)
@@ -126,6 +127,10 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * ParamInt: Number of cards to draw.
   * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
 
+## CardEffectFreezeRandomCard
+  Freezes a random card in your hand by applying `CardTraitFreeze` to the card. Note freezing a card is different from Permafrost. Freeze is temporary until the card is played. Permafrost is permanent for the rest of the fight (Permafrost adds Freeze when the card is drawn). This effect will not freeze Blights, Scourges, or an already Frozen card.
+
+
 ## CardEffectFloorRearrange
   This one used to be the signature effect of Railbeater, but now known as the Pushback Talos effect. Rearrange the target within the floor pulling them to the front or back with this card effect. This does not affect Flying Bosses or characters with the immobile status effect.
 
@@ -149,7 +154,7 @@ Many awoken units that spawn with extra hp make use of this card effect.
  * ParamInt: Base amount of Pyre health to add.
 
 ## CardEffectKill.
-  Simply kills a unit. This is different from CardEffectSacrifice in that the latter requires a target sacrifice in order to the played. This card effect doesn't have any restrictions.
+  Simply kills a unit. This is different from CardEffectSacrifice in that the latter requires a target sacrifice in order for the card to be playable. This card effect doesn't have any restrictions.
 
 ## CardEffectRemoveStatusEffect
   Removes stacks of a **single** status effect.
