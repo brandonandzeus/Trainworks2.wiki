@@ -60,6 +60,11 @@ Many awoken units that spawn with extra hp make use of this card effect.
   
   * ParamInt: Amount of maximum hp to add.
 
+## CardEffectAdjustRoomCapacity
+  Make a floor bigger or smaller with this card effect.
+
+  * ParamInt: Amount of space to add if positive or remove if negative.
+
 ## CardEffectBuffDamage
   This is a card effect that adjusts a unit's attack damage. It is a temporary buff. This card effect should not be used on Monsters since the effects are temporary and will reset when the unit dies. This effect is used mainly to adjust the stats of enemy units or the Pyre's stats. A good example is Living Armor's (Ring 7 boss) Revenge: +1 Attack trigger. If you need to buff a monster's attack, CardEffectAddTempCardUpgradeToUnits can be used.
 
