@@ -118,6 +118,9 @@ Many awoken units that spawn with extra hp make use of this card effect.
 
  * ParamInt: Base amount of Pyre health to add.
 
+## CardEffectKill.
+  Simply kills a unit. This is different from CardEffectSacrifice in that the latter requires a target sacrifice in order to the played. This card effect doesn't have any restrictions.
+
 ## CardEffectRemoveStatusEffect
   Removes stacks of a **single** status effect.
 
@@ -130,9 +133,10 @@ The egg card effect. This effect removes stacks of a specific status effect base
  * ParamStatusEffects: **Must be sized 1**. A Status Effect Stack Data containing the status to remove. The count param is ignored.
 
 ## CardEffectSacrifice
-  Simply kills a unit.
+  When specified in a Card requires a valid sacrifice to play the card. This card effect kills one or more units. This CardEffect is a Fake CardTrait adding the text Sacrifice <Subtype> to the top of the card.
 
   * ParamBool: Do not fully remove the unit. (Seems to be set for Egg units' hatch effect).
+  * ParamSubtype: Filter targets based on their subtype. If the unit's subtypes doesn't include the specified subtype it is removed from the list of targets.
 
 ## CardEffectSpawnMonster
   Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
