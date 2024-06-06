@@ -1,0 +1,326 @@
+# Base Game RelicEffect subclasses
+
+  * [RelicEffectAddBattleCardToHand](#reliceffectaddbattlecardtohand)
+  * [RelicEffectAddBattleCardToHandOnUnitTrigger](#reliceffectaddbattlecardtohandonunittrigger)
+  * [RelicEffectAddCardBase](#reliceffectaddcardbase)
+  * [RelicEffectAddCardSetStartOfRun](#reliceffectaddcardsetstartofrun)
+  * [RelicEffectAddCardsStartOfRun](#reliceffectaddcardsstartofrun)
+  * [RelicEffectAddChampionCardToHand](#reliceffectaddchampioncardtohand)
+  * [RelicEffectAddPermanentCorruptionStartOfCombat](#reliceffectaddpermanentcorruptionstartofcombat)
+  * [RelicEffectAddPostBattleReward](#reliceffectaddpostbattlereward)
+  * [RelicEffectAddRelic](#reliceffectaddrelic)
+  * [RelicEffectAddRelicStartOfRun](#reliceffectaddrelicstartofrun)
+  * [RelicEffectAddSpellUpgradeSlot](#reliceffectaddspellupgradeslot)
+  * [RelicEffectAddStartingUpgradeToCardDrafts](#reliceffectaddstartingupgradetocarddrafts)
+  * [RelicEffectAddStatusEffectMultiplier](#reliceffectaddstatuseffectmultiplier)
+  * [RelicEffectAddStatusEffectOnCorruptionAdded](#reliceffectaddstatuseffectoncorruptionadded)
+  * [RelicEffectAddStatusEffectOnEnterPyreRoom](#reliceffectaddstatuseffectonenterpyreroom)
+  * [RelicEffectAddStatusEffectOnEnterRoomIndex](#reliceffectaddstatuseffectonenterroomindex)
+  * [RelicEffectAddStatusEffectOnFrontRoomPositionChange](#reliceffectaddstatuseffectonfrontroompositionchange)
+  * [RelicEffectAddStatusEffectOnOtherStatusRemoved](#reliceffectaddstatuseffectonotherstatusremoved)
+  * [RelicEffectAddStatusEffectOnSpawn](#reliceffectaddstatuseffectonspawn)
+  * [RelicEffectAddStatusEffectOnSpawnCov10Hack](#reliceffectaddstatuseffectonspawncov10hack)
+  * [RelicEffectAddStatusEffectOnStatusApplied](#reliceffectaddstatuseffectonstatusapplied)
+  * [RelicEffectAddStatusEffectOnTurnStart](#reliceffectaddstatuseffectonturnstart)
+  * [RelicEffectAddStatusOnUnitMoved](#reliceffectaddstatusonunitmoved)
+  * [RelicEffectAddTempUpgrade](#reliceffectaddtempupgrade)
+  * [RelicEffectAddTempUpgradeToCardsInHandIfCheaper](#reliceffectaddtempupgradetocardsinhandifcheaper)
+  * [RelicEffectAddTempUpgradeToRandomCardInHand](#reliceffectaddtempupgradetorandomcardinhand)
+  * [RelicEffectAddTrait](#reliceffectaddtrait)
+  * [RelicEffectAddTraitToHand](#reliceffectaddtraittohand)
+  * [RelicEffectAddTrigger](#reliceffectaddtrigger)
+  * [RelicEffectAddTriggerOnEnemySpawn](#reliceffectaddtriggeronenemyspawn)
+  * [RelicEffectAddUnitUpgradeSlot](#reliceffectaddunitupgradeslot)
+  * [RelicEffectAdjustAttackByStatusEffect](#reliceffectadjustattackbystatuseffect)
+  * [RelicEffectApplyCardUpgradeOnCardTraitAdded](#reliceffectapplycardupgradeoncardtraitadded)
+  * [RelicEffectApplyCardUpgradeToHandEndOfTurn](#reliceffectapplycardupgradetohandendofturn)
+  * [RelicEffectAutoselectTrainPath](#reliceffectautoselecttrainpath)
+  * [RelicEffectBumpOnTurnEnd](#reliceffectbumponturnend)
+  * [RelicEffectCardDrawOnCardDraw](#reliceffectcarddrawoncarddraw)
+  * [RelicEffectCardDrawOnCardPlay](#reliceffectcarddrawoncardplay)
+  * [RelicEffectCardDrawOnHeal](#reliceffectcarddrawonheal)
+  * [RelicEffectCardDuplicator](#reliceffectcardduplicator)
+  * [RelicEffectCardsFromHandToDeck](#reliceffectcardsfromhandtodeck)
+  * [RelicEffectCardUpgrade](#reliceffectcardupgrade)
+  * [RelicEffectChanceAddEffectOnDamageCardPlayed](#reliceffectchanceaddeffectondamagecardplayed)
+  * [RelicEffectChanceAddEffectOnSpawn](#reliceffectchanceaddeffectonspawn)
+  * [RelicEffectChanceBackToFrontOnTrigger](#reliceffectchancebacktofrontontrigger)
+  * [RelicEffectChangeFloorCapacity](#reliceffectchangefloorcapacity)
+  * [RelicEffectChangeGoldReward](#reliceffectchangegoldreward)
+  * [RelicEffectChangeNumCardsToApplyRandomDraftEnhancerTo](#reliceffectchangenumcardstoapplyrandomdraftenhancerto)
+  * [RelicEffectChangeSingleFloorCapacity](#reliceffectchangesinglefloorcapacity)
+  * [RelicEffectChangeStartingHandSize](#reliceffectchangestartinghandsize)
+  * [RelicEffectChangeTraitCorruption](#reliceffectchangetraitcorruption)
+  * [RelicEffectChangeTreasureUnitCount](#reliceffectchangetreasureunitcount)
+  * [RelicEffectConserveEnergyEndOfTurn](#reliceffectconserveenergyendofturn)
+  * [RelicEffectConserveEnergyStartOfTurn](#reliceffectconserveenergystartofturn)
+  * [RelicEffectCopyCardOnCardPlay](#reliceffectcopycardoncardplay)
+  * [RelicEffectCorruptionOnCorruptRestrictedPlayed](#reliceffectcorruptiononcorruptrestrictedplayed)
+  * [RelicEffectCurrencyForPyreDamage](#reliceffectcurrencyforpyredamage)
+  * [RelicEffectDamageEnemyOnAscend](#reliceffectdamageenemyonascend)
+  * [RelicEffectDamageEnemyOnDescend](#reliceffectdamageenemyondescend)
+  * [RelicEffectDamageEnemyOnFriendlyTrigger](#reliceffectdamageenemyonfriendlytrigger)
+  * [RelicEffectDamageEnemyOnHeal](#reliceffectdamageenemyonheal)
+  * [RelicEffectDamageOnCardPlayed](#reliceffectdamageoncardplayed)
+  * [RelicEffectDamageOnCorruptionAdded](#reliceffectdamageoncorruptionadded)
+  * [RelicEffectDamageOnExhaust](#reliceffectdamageonexhaust)
+  * [RelicEffectDamageOnMonsterSummoned](#reliceffectdamageonmonstersummoned)
+  * [RelicEffectDamageOrHealUnitsEndOfTurn](#reliceffectdamageorhealunitsendofturn)
+  * [RelicEffectDamagePyreStartOfRun](#reliceffectdamagepyrestartofrun)
+  * [RelicEffectDisableRoomPreview](#reliceffectdisableroompreview)
+  * [RelicEffectDisableShards](#reliceffectdisableshards)
+  * [RelicEffectDisableTowerHealing](#reliceffectdisabletowerhealing)
+  * [RelicEffectDrawOnCardPurged](#reliceffectdrawoncardpurged)
+  * [RelicEffectDrawOnCorruptionAdded](#reliceffectdrawoncorruptionadded)
+  * [RelicEffectDrawOnTrigger](#reliceffectdrawontrigger)
+  * [RelicEffectDrawToMaxStartOfCombat](#reliceffectdrawtomaxstartofcombat)
+  * [RelicEffectEatMorselOnMorselPlayed](#reliceffecteatmorselonmorselplayed)
+  * [RelicEffectEditorPropertyLookup](#reliceffecteditorpropertylookup)
+  * [RelicEffectEmberOnUnitTrigger](#reliceffectemberonunittrigger)
+  * [RelicEffectEnableGooglyEyes](#reliceffectenablegooglyeyes)
+  * [RelicEffectEnableSpecialCharacters](#reliceffectenablespecialcharacters)
+  * [RelicEffectEnergyAndCardDrawOnUnitSpawned](#reliceffectenergyandcarddrawonunitspawned)
+  * [RelicEffectEnergyOnCardEarlyDiscard](#reliceffectenergyoncardearlydiscard)
+  * [RelicEffectEnergyOnCardPlay](#reliceffectenergyoncardplay)
+  * [RelicEffectEnergyOnCardPurged](#reliceffectenergyoncardpurged)
+  * [RelicEffectEnergyOnCorruptRestrictedPlayed](#reliceffectenergyoncorruptrestrictedplayed)
+  * [RelicEffectEnergyOnUnitSpawned](#reliceffectenergyonunitspawned)
+  * [RelicEffectEnhanceOnCardDiscarded](#reliceffectenhanceoncarddiscarded)
+  * [RelicEffectEnhanceOnMonsterExhausted](#reliceffectenhanceonmonsterexhausted)
+  * [RelicEffectExtraSpawnsFirstUnitPerTurn](#reliceffectextraspawnsfirstunitperturn)
+  * [RelicEffectFreezeRandomCards](#reliceffectfreezerandomcards)
+  * [RelicEffectGainShardsAfterBoss](#reliceffectgainshardsafterboss)
+  * [RelicEffectGetCardCopiesOnDeck](#reliceffectgetcardcopiesondeck)
+  * [RelicEffectGoldForPyreHealthOnDeparture](#reliceffectgoldforpyrehealthondeparture)
+  * [RelicEffectGoldOnTrigger](#reliceffectgoldontrigger)
+  * [RelicEffectHealEnemyOnAscend](#reliceffecthealenemyonascend)
+  * [RelicEffectHealEnemyOnDescend](#reliceffecthealenemyondescend)
+  * [RelicEffectHealthChangeOnExhaust](#reliceffecthealthchangeonexhaust)
+  * [RelicEffectHealTrainOnPyreKill](#reliceffecthealtrainonpyrekill)
+  * [RelicEffectModifyBackInRoomCharacterMaxAttackEachTurn](#reliceffectmodifybackinroomcharactermaxattackeachturn)
+  * [RelicEffectModifyCardAttack](#reliceffectmodifycardattack)
+  * [RelicEffectModifyCardHealth](#reliceffectmodifycardhealth)
+  * [RelicEffectModifyCardMagicalPower](#reliceffectmodifycardmagicalpower)
+  * [RelicEffectModifyCardMagicalPowerScaling](#reliceffectmodifycardmagicalpowerscaling)
+  * [RelicEffectModifyCardMagicPowerOnCardPlayed](#reliceffectmodifycardmagicpoweroncardplayed)
+  * [RelicEffectModifyCardPlayedCostStat](#reliceffectmodifycardplayedcoststat)
+  * [RelicEffectModifyCardTypeCost](#reliceffectmodifycardtypecost)
+  * [RelicEffectModifyCharacterAttackDamage](#reliceffectmodifycharacterattackdamage)
+  * [RelicEffectModifyCharacterAttackOrHealthPercentage](#reliceffectmodifycharacterattackorhealthpercentage)
+  * [RelicEffectModifyCharacterMaxHealth](#reliceffectmodifycharactermaxhealth)
+  * [RelicEffectModifyCorruptionOnCardPlayed](#reliceffectmodifycorruptiononcardplayed)
+  * [RelicEffectModifyCorruptionStartOfCombat](#reliceffectmodifycorruptionstartofcombat)
+  * [RelicEffectModifyEnergy](#reliceffectmodifyenergy)
+  * [RelicEffectModifyEnergyScaling](#reliceffectmodifyenergyscaling)
+  * [RelicEffectModifyEnergyStartOfCombat](#reliceffectmodifyenergystartofcombat)
+  * [RelicEffectModifyFrontInRoomCharacterMaxHealthEachTurn](#reliceffectmodifyfrontinroomcharactermaxhealtheachturn)
+  * [RelicEffectModifyMaxCorruption](#reliceffectmodifymaxcorruption)
+  * [RelicEffectModifyMerchantAllCosts](#reliceffectmodifymerchantallcosts)
+  * [RelicEffectModifyMerchantBlessingCosts](#reliceffectmodifymerchantblessingcosts)
+  * [RelicEffectModifyMerchantHealingCosts](#reliceffectmodifymerchanthealingcosts)
+  * [RelicEffectModifyMerchantPurgeCosts](#reliceffectmodifymerchantpurgecosts)
+  * [RelicEffectModifyMerchantRerollCosts](#reliceffectmodifymerchantrerollcosts)
+  * [RelicEffectModifyMonsterCapacity](#reliceffectmodifymonstercapacity)
+  * [RelicEffectModifyMonsterCost](#reliceffectmodifymonstercost)
+  * [RelicEffectModifyPlayCountForExhaust](#reliceffectmodifyplaycountforexhaust)
+  * [RelicEffectModifyRandomRoomCapacity](#reliceffectmodifyrandomroomcapacity)
+  * [RelicEffectModifyStatusMagnitude](#reliceffectmodifystatusmagnitude)
+  * [RelicEffectModifyTargetsRandom](#reliceffectmodifytargetsrandom)
+  * [RelicEffectModifyTowerMaxHealth](#reliceffectmodifytowermaxhealth)
+  * [RelicEffectModifyTrait](#reliceffectmodifytrait)
+  * [RelicEffectModifyTriggerCount](#reliceffectmodifytriggercount)
+  * [RelicEffectMonstersAreAllSubtypes](#reliceffectmonstersareallsubtypes)
+  * [RelicEffectNull](#reliceffectnull)
+  * [RelicEffectPreventStatusEffectDecay](#reliceffectpreventstatuseffectdecay)
+  * [RelicEffectPurgeCards](#reliceffectpurgecards)
+  * [RelicEffectPurgeChampion](#reliceffectpurgechampion)
+  * [RelicEffectPurgeExhaustedMonsterCard](#reliceffectpurgeexhaustedmonstercard)
+  * [RelicEffectPurgeStarterDeck](#reliceffectpurgestarterdeck)
+  * [RelicEffectPurgeToExhaustUpgrade](#reliceffectpurgetoexhaustupgrade)
+  * [RelicEffectRandomCardCostOnDraw](#reliceffectrandomcardcostondraw)
+  * [RelicEffectRandomizeRandomContainers](#reliceffectrandomizerandomcontainers)
+  * [RelicEffectRandomUpgrade](#reliceffectrandomupgrade)
+  * [RelicEffectRemoveSelf](#reliceffectremoveself)
+  * [RelicEffectRemoveSpellUpgradeSlot](#reliceffectremovespellupgradeslot)
+  * [RelicEffectRemoveStatusEffectOnSpawn](#reliceffectremovestatuseffectonspawn)
+  * [RelicEffectRemoveTempTraitFromHandAfterPlay](#reliceffectremovetemptraitfromhandafterplay)
+  * [RelicEffectRemoveTempTraitPostDiscard](#reliceffectremovetemptraitpostdiscard)
+  * [RelicEffectRemoveUnitUpgradeSlot](#reliceffectremoveunitupgradeslot)
+  * [RelicEffectReplaceChampion](#reliceffectreplacechampion)
+  * [RelicEffectSetPyreHealthOnDeparture](#reliceffectsetpyrehealthondeparture)
+  * [RelicEffectShuffleUnitsEndOfTurn](#reliceffectshuffleunitsendofturn)
+  * [RelicEffectSortDrawPileByDrawOrder](#reliceffectsortdrawpilebydraworder)
+  * [RelicEffectSpawnRandomUnitStartOfCombat](#reliceffectspawnrandomunitstartofcombat)
+  * [RelicEffectSpawnUnitFromDeck](#reliceffectspawnunitfromdeck)
+  * [RelicEffectSpawnUnitStartOfCombat](#reliceffectspawnunitstartofcombat)
+  * [RelicEffectSuppressExhaust](#reliceffectsuppressexhaust)
+  * [RelicEffectSuppressHandDiscard](#reliceffectsuppresshanddiscard)
+  * [RelicEffectTowerDamageDealtGoldScaling](#reliceffecttowerdamagedealtgoldscaling)
+  * [RelicEffectTowerDamageDealtModified](#reliceffecttowerdamagedealtmodified)
+  * [RelicEffectTrainHealOnCardPlay](#reliceffecttrainhealoncardplay)
+  * [RelicEffectUnlockTrialSins](#reliceffectunlocktrialsins)
+  * [RelicEffectUpgradeCardOnGain](#reliceffectupgradecardongain)
+  * [RelicEffectUpgradeMatchingCards](#reliceffectupgradematchingcards)
+
+
+## RelicEffectAddBattleCardToHand
+## RelicEffectAddBattleCardToHandOnUnitTrigger
+## RelicEffectAddCardBase
+## RelicEffectAddCardSetStartOfRun
+## RelicEffectAddCardsStartOfRun
+## RelicEffectAddChampionCardToHand
+## RelicEffectAddPermanentCorruptionStartOfCombat
+## RelicEffectAddPostBattleReward
+## RelicEffectAddRelic
+## RelicEffectAddRelicStartOfRun
+## RelicEffectAddSpellUpgradeSlot
+## RelicEffectAddStartingUpgradeToCardDrafts
+## RelicEffectAddStatusEffectMultiplier
+## RelicEffectAddStatusEffectOnCorruptionAdded
+## RelicEffectAddStatusEffectOnEnterPyreRoom
+## RelicEffectAddStatusEffectOnEnterRoomIndex
+## RelicEffectAddStatusEffectOnFrontRoomPositionChange
+## RelicEffectAddStatusEffectOnOtherStatusRemoved
+## RelicEffectAddStatusEffectOnSpawn
+## RelicEffectAddStatusEffectOnSpawnCov10Hack
+## RelicEffectAddStatusEffectOnStatusApplied
+## RelicEffectAddStatusEffectOnTurnStart
+## RelicEffectAddStatusOnUnitMoved
+## RelicEffectAddTempUpgrade
+## RelicEffectAddTempUpgradeToCardsInHandIfCheaper
+## RelicEffectAddTempUpgradeToRandomCardInHand
+## RelicEffectAddTrait
+## RelicEffectAddTraitToHand
+## RelicEffectAddTrigger
+## RelicEffectAddTriggerOnEnemySpawn
+## RelicEffectAddUnitUpgradeSlot
+## RelicEffectAdjustAttackByStatusEffect
+## RelicEffectApplyCardUpgradeOnCardTraitAdded
+## RelicEffectApplyCardUpgradeToHandEndOfTurn
+## RelicEffectAutoselectTrainPath
+## RelicEffectBumpOnTurnEnd
+## RelicEffectCardDrawOnCardDraw
+## RelicEffectCardDrawOnCardPlay
+## RelicEffectCardDrawOnHeal
+## RelicEffectCardDuplicator
+## RelicEffectCardsFromHandToDeck
+## RelicEffectCardUpgrade
+## RelicEffectChanceAddEffectOnDamageCardPlayed
+## RelicEffectChanceAddEffectOnSpawn
+## RelicEffectChanceBackToFrontOnTrigger
+## RelicEffectChangeFloorCapacity
+## RelicEffectChangeGoldReward
+## RelicEffectChangeNumCardsToApplyRandomDraftEnhancerTo
+## RelicEffectChangeSingleFloorCapacity
+## RelicEffectChangeStartingHandSize
+## RelicEffectChangeTraitCorruption
+## RelicEffectChangeTreasureUnitCount
+## RelicEffectConserveEnergyEndOfTurn
+## RelicEffectConserveEnergyStartOfTurn
+## RelicEffectCopyCardOnCardPlay
+## RelicEffectCorruptionOnCorruptRestrictedPlayed
+## RelicEffectCurrencyForPyreDamage
+## RelicEffectDamageEnemyOnAscend
+## RelicEffectDamageEnemyOnDescend
+## RelicEffectDamageEnemyOnFriendlyTrigger
+## RelicEffectDamageEnemyOnHeal
+## RelicEffectDamageOnCardPlayed
+## RelicEffectDamageOnCorruptionAdded
+## RelicEffectDamageOnExhaust
+## RelicEffectDamageOnMonsterSummoned
+## RelicEffectDamageOrHealUnitsEndOfTurn
+## RelicEffectDamagePyreStartOfRun
+## RelicEffectDisableRoomPreview
+## RelicEffectDisableShards
+## RelicEffectDisableTowerHealing
+## RelicEffectDrawOnCardPurged
+## RelicEffectDrawOnCorruptionAdded
+## RelicEffectDrawOnTrigger
+## RelicEffectDrawToMaxStartOfCombat
+## RelicEffectEatMorselOnMorselPlayed
+## RelicEffectEditorPropertyLookup
+## RelicEffectEmberOnUnitTrigger
+## RelicEffectEnableGooglyEyes
+## RelicEffectEnableSpecialCharacters
+## RelicEffectEnergyAndCardDrawOnUnitSpawned
+## RelicEffectEnergyOnCardEarlyDiscard
+## RelicEffectEnergyOnCardPlay
+## RelicEffectEnergyOnCardPurged
+## RelicEffectEnergyOnCorruptRestrictedPlayed
+## RelicEffectEnergyOnUnitSpawned
+## RelicEffectEnhanceOnCardDiscarded
+## RelicEffectEnhanceOnMonsterExhausted
+## RelicEffectExtraSpawnsFirstUnitPerTurn
+## RelicEffectFreezeRandomCards
+## RelicEffectGainShardsAfterBoss
+## RelicEffectGetCardCopiesOnDeck
+## RelicEffectGoldForPyreHealthOnDeparture
+## RelicEffectGoldOnTrigger
+## RelicEffectHealEnemyOnAscend
+## RelicEffectHealEnemyOnDescend
+## RelicEffectHealthChangeOnExhaust
+## RelicEffectHealTrainOnPyreKill
+## RelicEffectModifyBackInRoomCharacterMaxAttackEachTurn
+## RelicEffectModifyCardAttack
+## RelicEffectModifyCardHealth
+## RelicEffectModifyCardMagicalPower
+## RelicEffectModifyCardMagicalPowerScaling
+## RelicEffectModifyCardMagicPowerOnCardPlayed
+## RelicEffectModifyCardPlayedCostStat
+## RelicEffectModifyCardTypeCost
+## RelicEffectModifyCharacterAttackDamage
+## RelicEffectModifyCharacterAttackOrHealthPercentage
+## RelicEffectModifyCharacterMaxHealth
+## RelicEffectModifyCorruptionOnCardPlayed
+## RelicEffectModifyCorruptionStartOfCombat
+## RelicEffectModifyEnergy
+## RelicEffectModifyEnergyScaling
+## RelicEffectModifyEnergyStartOfCombat
+## RelicEffectModifyFrontInRoomCharacterMaxHealthEachTurn
+## RelicEffectModifyMaxCorruption
+## RelicEffectModifyMerchantAllCosts
+## RelicEffectModifyMerchantBlessingCosts
+## RelicEffectModifyMerchantHealingCosts
+## RelicEffectModifyMerchantPurgeCosts
+## RelicEffectModifyMerchantRerollCosts
+## RelicEffectModifyMonsterCapacity
+## RelicEffectModifyMonsterCost
+## RelicEffectModifyPlayCountForExhaust
+## RelicEffectModifyRandomRoomCapacity
+## RelicEffectModifyStatusMagnitude
+## RelicEffectModifyTargetsRandom
+## RelicEffectModifyTowerMaxHealth
+## RelicEffectModifyTrait
+## RelicEffectModifyTriggerCount
+## RelicEffectMonstersAreAllSubtypes
+## RelicEffectNull
+## RelicEffectPreventStatusEffectDecay
+## RelicEffectPurgeCards
+## RelicEffectPurgeChampion
+## RelicEffectPurgeExhaustedMonsterCard
+## RelicEffectPurgeStarterDeck
+## RelicEffectPurgeToExhaustUpgrade
+## RelicEffectRandomCardCostOnDraw
+## RelicEffectRandomizeRandomContainers
+## RelicEffectRandomUpgrade
+## RelicEffectRemoveSelf
+## RelicEffectRemoveSpellUpgradeSlot
+## RelicEffectRemoveStatusEffectOnSpawn
+## RelicEffectRemoveTempTraitFromHandAfterPlay
+## RelicEffectRemoveTempTraitPostDiscard
+## RelicEffectRemoveUnitUpgradeSlot
+## RelicEffectReplaceChampion
+## RelicEffectSetPyreHealthOnDeparture
+## RelicEffectShuffleUnitsEndOfTurn
+## RelicEffectSortDrawPileByDrawOrder
+## RelicEffectSpawnRandomUnitStartOfCombat
+## RelicEffectSpawnUnitFromDeck
+## RelicEffectSpawnUnitStartOfCombat
+## RelicEffectSuppressExhaust
+## RelicEffectSuppressHandDiscard
+## RelicEffectTowerDamageDealtGoldScaling
+## RelicEffectTowerDamageDealtModified
+## RelicEffectTrainHealOnCardPlay
+## RelicEffectUnlockTrialSins
+## RelicEffectUpgradeCardOnGain
+## RelicEffectUpgradeMatchingCards
