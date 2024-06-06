@@ -45,7 +45,7 @@
   * [CardEffectHeal](#cardeffectheal)
   * [CardEffectHealAndDamageRelative](#cardeffecthealanddamagerelative)
   * [CardEffectHealTrain](#cardeffecthealtrain)
-  * [CardEffectKill.](#cardeffectkill)
+  * [CardEffectKill](#cardeffectkill)
   * [CardEffectModifyCardCost](#cardeffectmodifycardcost)
   * [CardEffectModifyInkVariable](#cardeffectmodifyinkvariable)
   * [CardEffectMultiplyAllPositiveStatusEffects](#cardeffectmultiplyallpositivestatuseffects)
@@ -387,28 +387,81 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
 
  * ParamInt: Base amount of Pyre health to add.
 
-## CardEffectKill.
+## CardEffectKill
   Simply kills a unit. This is different from CardEffectSacrifice in that the latter requires a target sacrifice in order for the card to be playable. This card effect doesn't have any restrictions.
 
 ## CardEffectModifyCardCost
+  Card effect that simply applies a CardUpgrade to reduce (or increase) the cost of cards matching card type in hand.
+
+  * ParamInt: Cost reduction amount (negative to increase cost).
+  * TargetCardType: CardType enum value.
 
 ## CardEffectModifyInkVariable
+  Card effect that modifies an Ink story (Cavern Event) variable.
+
+  * ParamStr: Ink variable name
+  * ParamInt: Amount to increase or decrease variable by.
 
 ## CardEffectMultiplyAllPositiveStatusEffects
+  Card effect that multiplies all positive status effects.
+
+  * ParamInt: Multiplier.
+
+## CardEffectMutiplyAllStatusEffects
+  Card effect that multiplies all status effects.
+
+  * ParamInt: Multiplier.
+
+## CardEffectMultiplyCorruption
+* Doesn't seem to be used* Multiplies the amount of Charged Echoes in a room
+
+  * ParamInt: Multiplier.
 
 ## CardEffectMultiplyStatusEffect
+  Card effect that multiplies the number of stacks of a singular status effect.
+
+  1. Multiplies a status effect.
+    * ParamStatusEffects: **Must be size 1**. Status Effect and count is the multiplier for status effect.
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  2. Multiplies a random status effect from a list
+    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be multiplied at random. Each entry is equally likely. The count indicates the multiplier
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
+      * UseStatusEffectStackMultipler: True
+      * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectNULL
+  This is a placeholder effect. You shouldn't use this one. Used by Olde Magic and Nexus Spike.
 
 ## CardEffectPlayUnitTrigger
+  This CardEffect automatically triggers a unit's ability or the unit's spawner card trigger,
+
+  * ParamTrigger: CharacterTriggerData.Trigger type. Trigger to activate.
 
 ## CardEffectRandomDiscard
+  This CardEffect discards cards from the hand at random.
+
+  1. Discards a fixed amount of cards
+      * UseIntRange: False
+      * ParamInt: Number of cards to discard
+  2. Discards a random amount of cards MinInt - MaxInt * Multiplier 
+      * UseIntRange: True
+      * ParamMinInt: Minimum Amount
+      * ParamMaxInt: Maximum Amount
+      * ParamMultiplier: Multiplier
 
 ## CardEffectRecruit
+  Effect specific to For the Greater Good. Spawns a random character to the front of the room.
+
+  * ParamCharacterDataPool: Pool of Character Data. One will be selected at random.
 
 ## CardEffectRecursion
 
 ## CardEffectRemoveAllStatusEffects
+  Removes (or halves) all status effects matching a display category.
+
+  * ParamInt: StatusEffectData.DisplayCategory enum to filter status effects. (0 = Positive, 1 = Negative, 2 = Persistent)
+  * ParamBool: Halve status effects instead.
 
 ## CardEffectRemoveStatusEffect
   Removes stacks of a **single** status effect.
@@ -422,10 +475,24 @@ The egg card effect. This effect removes stacks of a specific status effect base
  * ParamStatusEffects: **Must be sized 1**. A Status Effect Stack Data containing the status to remove. The count param is ignored.
 
 ## CardEffectReplayTrigger
+  Transcendimp's effect.
+
+  * ParamTrigger: CharacterTriggerData.Trigger type to replay all effects from.
 
 ## CardEffectRewardCards
+  *This CardEffect appears to be unused* It appears to be the same effect as CardEffectDraw.
 
 ## CardEffectRewardGold
+  This CardEffect gives the player gold.
+
+  1. Gives a fixed amount of gold
+      * UseIntRange: False
+      * ParamInt: Amount
+  2. Gives a  Random MinInt - MaxInt * Multiplier amount of gold.
+      * UseIntRange: True
+      * ParamMinInt: Minimum Random Amount
+      * ParamMaxInt: Maximum Random Amount
+      * ParamMultiplier: Multiplier
 
 ## CardEffectSacrifice
   When specified in a Card requires a valid sacrifice to play the card. This card effect kills one or more units. This CardEffect is a Fake CardTrait adding the text Sacrifice <Subtype> to the top of the card.
@@ -434,6 +501,9 @@ The egg card effect. This effect removes stacks of a specific status effect base
   * ParamSubtype: Filter targets based on their subtype. If the unit's subtypes doesn't include the specified subtype it is removed from the list of targets.
 
 ## CardEffectSpawnHero
+  Card effect that spawns an enemy unit. Note this spawns an enemy unit. If you wanted to spawn a friendly unit then `CardEffectRecruit` or `CardEffectSpawnMonster` should be used
+
+  * ParamCharacterData: Hero data to spawn.
 
 ## CardEffectSpawnMonster
   Spawns a monster. If used as a Card's Effect it marks the card as a Monster Spawner Card.
@@ -451,3 +521,9 @@ The egg card effect. This effect removes stacks of a specific status effect base
   * ParamStatusEffects: **Must be a list of size two**. Entry 0 is the status effect to check. Entry 1 will be the status effect to give in response.
 
 ## CardEffectTransferAllStatusEffects
+  CardEffect exclusive to Hoarfrost Effigy. Transfers all of a status effect to a target (or the average if there are multiple targets).
+
+  1. Transfers a status effect
+    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+  2. Transfers a random status from a list
+    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
