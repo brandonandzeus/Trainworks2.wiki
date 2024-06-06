@@ -257,6 +257,9 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   * ParamStr: Subtype Id
 
 ## CardEffectDamagePerTargetAttack
+  Deals damage to target units equal to the sum of each target's attack times a multiplier
+
+  * ParamInt: Damage multiplier
 
 ## CardEffectDespawnCharacter
   Despawns a character with a counter. Mainly used by Daedalus's Explosives, Archus's Darkshards, and the Collector. Removes the unit from the train silently.
@@ -304,8 +307,12 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectFeederRules
+  Trigger morsel eating with this card effect. Special Ability of Morsel-Made
+
+  * ParamBool: If true if this effect is in a CharacterTriggerData. the Triggered unit no matter the position on the floor will eat the morsels instead.
 
 ## CardEffectFreezeCard
+  Allows the user to select a card. The card selected has `CardTraitFreeze` applied to it.
 
 ## CardEffectFreezeRandomCard
   Freezes a random card in your hand by applying `CardTraitFreeze` to the card. Note freezing a card is different from Permafrost. Freeze is temporary until the card is played. Permafrost is permanent for the rest of the fight (Permafrost adds Freeze when the card is drawn). This effect will not freeze Blights, Scourges, or an already Frozen card.
