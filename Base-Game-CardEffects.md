@@ -524,6 +524,6 @@ The egg card effect. This effect removes stacks of a specific status effect base
   CardEffect exclusive to Hoarfrost Effigy. Transfers all of a status effect to a target (or the average if there are multiple targets).
 
   1. Transfers a status effect
-    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+      * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
   2. Transfers a random status from a list
-    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+      * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
