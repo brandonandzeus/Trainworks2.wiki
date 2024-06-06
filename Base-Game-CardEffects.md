@@ -93,7 +93,10 @@
   * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
 
 ## CardEffectAddStatsAndStatusEffectsFromSelf
+  Primordium Superfood's route effect. Applies a CardUpgrade with the Triggered Character's (Primordium) stats and status effects. The stat upgrade is permanent for the fight. This CardEffect must be present in a Character Trigger.
+
 ## CardEffectAddStatsFromSelf
+  Primordium non Superfood effect. Applies a CardUpgrade with the Triggered Character's stats to the targets. This CardEffect must be present in a Character Trigger.
 
 ## CardEffectAddStatusEffect
   Another basic CardEffect. Applies a status effect.
@@ -109,8 +112,23 @@
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectAddStatusEffectNextMonster
+*Doesn't seem to be used*. Similar to CardEffectAddStatusEffect except the next monster spawned gets the status effect.
+
+  1. Applies a status effect to next monster spawned.
+    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  2. Applies a random status effect to next monster spawned from a list
+    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+  * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
+      * UseStatusEffectStackMultipler: True
+      * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectAddStatusEffectPerOtherEffect
+*Doesn't seem to be used in game.* This seems to take a status effect, sums up the total number of stacks of that status in the room then gives the targets Sum * ParamInt stacks of another status. This effect is ineligible for Doublestack.
+
+  * ParamStatusEffects: **Must be size 2**. Index 1 is the status to check. Index 0 is the status effect to give.
+  * ParamInt: Multiplier.
 
 ## CardEffectAddTempCardUpgradeToCardsInHand
  A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning** this card effect can not be present in a Character's trigger effects.
@@ -118,6 +136,9 @@
   * ParamCardUpgradeData: Card Upgrade to apply.
 
 ## CardEffectAddTempCardUpgradeToDeckScreenChosenCard
+*Doesn't seem to be used*. Opens the Deck screen and allows the user to choose a card. A CardUpgrade is applied to the chosen card.
+
+  * ParamCardUpgradeData: Card Upgrade to apply.
 
 ## CardEffectAddTempCardUpgradeToNextDrawnCard
  A card effect that applies a CardUpgrade to the next drawn card. This effect must be paired with CardEffectDrawType or a similar card effect which draws cards.
@@ -135,8 +156,16 @@
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
 
 ## CardEffectAddTrigger
+This CardEffect is presumed to be bugged as it applies a Trigger to a unit (the trigger that gets added is defined in the CardData.EffectTriggers), however since the state of the Characters Triggers isn't cached for combat previews (and CanApplyInPreviewMode = true) it will duplicate the triggers applied to the target unfortunately.
+**Don't use.**
 
 ## CardEffectAddUpgradedCopy
+This CardEffect is specific to Heaven's Aid Spell Copy upgrade. Adds 1 copy of itself to some CardPile.
+
+  * ParamInt: CardPile enum value. Where to add the card. (Sensible values DeckPile = 0, DiscardPile = 1, ExhaustedPile = 2, HandPile = 3, DeckPileTop = 5, DeckPileRandom = 7, EatenPile = 8).
+  * ParamCardUpgrade: Optional CardUpgrade to apply to generated cards.
+  * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
+  * [Optional] IgnoreTempModifiersFromSource: If set only copies permanent upgrades from the card.
 
 ## CardEffectAdjustCorruption
   Sets the amount of Charged Echoes on the floor. Potentially adding or subtracting charged echoes.
