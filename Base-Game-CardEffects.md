@@ -82,6 +82,9 @@
   * ParamCardFilter: CardUpgradeMaskData to filter out cards from the card pool.
   * [Optional] CopyModifiersFromSource: Copy upgrades from the source card (The card played if it is a spell, or the current unit upgrades if triggered from a Character).
 
+## CardEffectAddStatsAndStatusEffectsFromSelf
+## CardEffectAddStatsFromSelf
+
 ## CardEffectAddStatusEffect
   Another basic CardEffect. Applies a status effect.
 
@@ -95,10 +98,16 @@
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
 
+## CardEffectAddStatusEffectNextMonster
+
+## CardEffectAddStatusEffectPerOtherEffect
+
 ## CardEffectAddTempCardUpgradeToCardsInHand
  A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning** this card effect can not be present in a Character's trigger effects.
 
   * ParamCardUpgradeData: Card Upgrade to apply.
+
+## CardEffectAddTempCardUpgradeToDeckScreenChosenCard
 
 ## CardEffectAddTempCardUpgradeToNextDrawnCard
  A card effect that applies a CardUpgrade to the next drawn card. This effect must be paired with CardEffectDrawType or a similar card effect which draws cards.
@@ -114,6 +123,10 @@
 
 ## CardEffectAddTempSwapStats
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
+
+## CardEffectAddTrigger
+
+## CardEffectAddUpgradedCopy
 
 ## CardEffectAdjustCorruption
   Sets the amount of Charged Echoes on the floor. Potentially adding or subtracting charged echoes.
@@ -172,6 +185,8 @@ Many awoken units that spawn with extra hp make use of this card effect.
 ## CardEffectChooseDiscard
   Allows a player to choose and discard a card from their hand. No popup occurs if the user only has one card. **Warning** Since this effect blocks for user input, you won't be able to have any card effects that run after to query what the discarded card was. You will need a custom version of this effect if that's what you want.
 
+## CardEffectCopyCardUpgradesToUnits
+
 ## CardEffectCopyUnits
   A card effect that only copies Monsters. The copied unit gains Cardless.
 
@@ -191,6 +206,10 @@ Many awoken units that spawn with extra hp make use of this card effect.
   * [Optional] Multiply Base Damage based on status effects (Must be used part of a CharacterTrigger)
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Base Damage is multiplied by the triggered Character's number of status effects stacks of the status provided.
+
+## CardEffectDamageByUnitsKilled
+
+## CardEffectDamagePerTargetAttack
 
 ## CardEffectDespawnCharacter
   Despawns a character with a counter. Mainly used by Daedalus's Explosives, Archus's Darkshards, and the Collector. Removes the unit from the train silently.
