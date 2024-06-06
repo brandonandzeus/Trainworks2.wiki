@@ -225,6 +225,7 @@ Many awoken units that spawn with extra hp make use of this card effect.
   Allows a player to choose and discard a card from their hand. No popup occurs if the user only has one card. **Warning** Since this effect blocks for user input, you won't be able to have any card effects that run after to query what the discarded card was. You will need a custom version of this effect if that's what you want.
 
 ## CardEffectCopyCardUpgradesToUnits
+  Copies all CardUpgrades from the Triggered Character to the targets given. This effect must appear in a CharacterTriggerData's effects.
 
 ## CardEffectCopyUnits
   A card effect that only copies Monsters. The copied unit gains Cardless.
@@ -247,6 +248,13 @@ Many awoken units that spawn with extra hp make use of this card effect.
       * StatusEffectStackMultiplier: Base Damage is multiplied by the triggered Character's number of status effects stacks of the status provided.
 
 ## CardEffectDamageByUnitsKilled
+  Card effect exclusive to Shardtail Queen's Imperialist route. Kills monsters matching a subtype then deals damage to all hero units equal to *killed units times ParamInt*.
+The killing step of this card effect will not kill Minibosses, Bosses, Champions, or the Pyre.
+
+  * TargetMode: **Must be set to Room**
+  * TeamType: **Must be set to Heroes | Monsters**
+  * ParamInt: Damage multiplier 
+  * ParamStr: Subtype Id
 
 ## CardEffectDamagePerTargetAttack
 
