@@ -323,10 +323,40 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   * ParamInt: (if 0) - Push to front. (if 1) Push to back.
 
 ## CardEffectGainEnergy
+  Gives ember immediately. Note that this effect can only give ember and not remove it.
+
+  1. Gain a fixed about of ember
+      * UseIntRange: False
+      * ParamInt: Amount of ember to gain (non negative)
+  2. Gives Random MinInt - MaxInt * Multiplier Ember
+      * UseIntRange: True
+      * ParamMinInt: Minimum Random Ember
+      * ParamMaxInt: Maximum Random Ember
+      * ParamMultiplier: Multiplier
 
 ## CardEffectGainEnergyEveryTurn
+  Increases max ember for the rest of battle. Note that this effect can only give ember and not remove it.
+
+  1. Gain a fixed about of ember
+      * UseIntRange: False
+      * ParamInt: Amount of ember to gain (non negative)
+  2. Gives Random MinInt - MaxInt * Multiplier Ember
+      * UseIntRange: True
+      * ParamMinInt: Minimum Random Ember
+      * ParamMaxInt: Maximum Random Ember
+      * ParamMultiplier: Multiplier
 
 ## CardEffectGainEnergyNextTurn
+  Increases max ember for the next turn. Note that this effect can only give ember and not remove it.
+
+  1. Gain a fixed about of ember
+      * UseIntRange: False
+      * ParamInt: Amount of ember to gain next turn (non negative)
+  2. Gives Random MinInt - MaxInt * Multiplier Ember next turn
+      * UseIntRange: True
+      * ParamMinInt: Minimum Random Ember
+      * ParamMaxInt: Maximum Random Ember
+      * ParamMultiplier: Multiplier
 
 ## CardEffectHeal
   The most basic of CardEffects. Heals a Character.
@@ -341,6 +371,16 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
       * ParamMultiplier: Multiplier
 
 ## CardEffectHealAndDamageRelative
+  Restoration Detonation's effect: The target selected is healed. The amount healed is then multiplied by 5, and the front unit of the opposite team takes that amount of damage.
+
+  1. Heals for ParamInt
+      * UseIntRange: False
+      * ParamInt: Amount of healing
+  2. Heals Random MinInt - MaxInt * Multiplier base healing [Bugged Doesn't disable itself in PreviewMode]
+      * UseIntRange: True
+      * ParamMinInt: Minimum Random Damage
+      * ParamMaxInt: Maximum Random Damage
+      * ParamMultiplier: Multiplier
 
 ## CardEffectHealTrain
   Simply heals the Pyre.
