@@ -14,6 +14,10 @@ Another note you can't mix and match the PersistenceMode across trigger effects.
 
 And lastly, some of these are worse copies of the CardEffect of the same name those ones are unused.
 
+I wouldn't bother with these if you are trying to apply a temporary upgrade to a card lasting a single battle. Generally for each of these CardTriggerEffects there's a CardEffect that does the same thing as a temporary effect. For instance all of the TriggerEffects that Buff a card or apply an upgrade can be done temporarily with CardEffectAddTempCardUpgradeToXXX. Those specific card effects will modify the temporary modifiers for a card which get reset at the end of battle.
+
+As mentioned earlier combining Trigger effects with differing PersistenceMode's will clear the Permanent buffs along with the SingleBattle buffs. This isn't an issue if you had instead use CardEffects to apply the temporary upgrades to a card.
+
 ## CardTriggerBuffEffect
 *This appears to be unused and has a bug* This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
 
