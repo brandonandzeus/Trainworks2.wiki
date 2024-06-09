@@ -10,7 +10,7 @@
 
 These effects generally apply Permanent upgrades to cards. There is a parameter to restrict the upgrades to a SingleBattle, however, it doesn't generally work across these effect classes. I will make note of which ones work and which don't.
 
-Another note you can't mix and match the PersistenceMode across trigger effects. You can't have a card with a TriggerEffect that is SingleRun and another that is SingleBattle since all of the trigger effects modify the Permanent CardStateModifiers object (this is likely a bug).
+Another note you can't mix and match the PersistenceMode across trigger effects. You can't have a card with a TriggerEffect that is SingleRun and another that is SingleBattle since all of the trigger effects modify the Permanent CardStateModifiers object (CardState.cardModifiers) (this is likely a bug).
 
 ## CardTriggerBuffEffect
 *This appears to be unused and has a bug* This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
