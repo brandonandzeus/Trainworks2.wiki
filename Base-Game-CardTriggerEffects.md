@@ -12,6 +12,8 @@ These effects generally apply Permanent upgrades to cards. There is a parameter 
 
 Another note you can't mix and match the PersistenceMode across trigger effects. You can't have a card with a TriggerEffect that is SingleRun and another that is SingleBattle since all of the trigger effects modify the Permanent CardStateModifiers object (CardState.cardModifiers) (this is likely a bug).
 
+And lastly, some of these are worse copies of the CardEffect of the same name those ones are unused.
+
 ## CardTriggerBuffEffect
 *This appears to be unused and has a bug* This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
 
@@ -23,22 +25,32 @@ Note that the CardEffectBase subclass is completely reset when CardState.ResetEf
   * ParamInt: Amount to Adjust by.
 
 ## CardTriggerEffectBuffCharacterDamage
-This effect applies a damage upgrade to a card and its spawned monster. The upgrade can be temporary lasting a single battle or permanently.
+This effect buffs attack damage to a card and its spawned monster. The buff can be temporary lasting a single battle or permanently.
 
   * ParamInt: Amount of attack damage to add (or subtract).
 
 ## CardTriggerEffectBuffCharacterMaxHP
+This effect buffs a monster's maxhp and applies the buff to the card. The buff can be temporary lasting a single battle or permanently.
+
+  * ParamInt: Amount of MaxHP to add (or subtract).
 
 ## CardTriggerEffectBuffSpellDamage
-This effect applies a damage upgrade to a spell card. The only difference between this and BuffCharacterDamage is that it doesn't check for and apply the  buff to a spawned monster.
+This effect applies a damage buff to a spell card. The only difference between this and BuffCharacterDamage is that it doesn't check for and apply the  buff to a spawned monster.
 
   * ParamInt: Amount of spell damage to add (or subtract).
 
 ## CardTriggerEffectDrawAdditionalNextTurn
+*This appears to be unused*. Honestly, this effect shouldn't exist since a CardTriggerEffect can include normal CardEffects. You can just as easily use [CardEffectDrawAdditionalNextTurn](Base-Game-CardEffects#cardeffectdrawadditionalnextturn).
+
+  * ParamInt: Number of cards to draw next turn.
+
 ## CardTriggerEffectGainEnergyNextTurn
+*This appears to be unused* Like CardTriggerEffectDrawAdditionalNextTurn, this effect is similar to the [CardEffect](Base-Game-CardEffects#cardeffectgainenergynextturn) of the same name, but with less functionality.
+
+  * ParamInt: Amount of ember to gain next turn.
 
 ## CardTriggerUpgradeEffect
-*This appears to be unused and has a bug* Applies an upgrade to a Card and if it is a Monster Card also applies the upgrade to all instances of the Monster that have been spawned by the card. The Upgrade appears to be permanent regardless of the PersistenceMode (the bug). PersistenceMode.SingleBattle is ignored here as the upgrade is applied to the permanent CardStateModifiers (CardState.cardModifiers) which isn't cleared.
+*This appears to be unused and has a bug* Applies a CardUpgrade to a Card and if it is a Monster Card also applies the upgrade to all instances of the Monster that have been spawned by the card. The Upgrade appears to be permanent regardless of the PersistenceMode (the bug). PersistenceMode.SingleBattle is ignored here as the upgrade is applied to the permanent CardStateModifiers (CardState.cardModifiers) which isn't cleared.
 
 If you need to apply an upgrade that lasts a single battle then one of the CardEffectAddTempCardUpgradeToXXX can be used.
 
