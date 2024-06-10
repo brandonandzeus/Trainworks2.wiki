@@ -48,9 +48,9 @@ Allows the card to only upgrade cards matching a type. (Though with CardUpgradeM
 * ParamCardType: Can only be set to Monster or Spell.
 
 ## CardTraitCopyOnPlay
-Spellchain.
+AKA Spellchain. Though not reusable since the TooltipText isn't overridable.
 
-This Trait causes the card to generate copies of itself when played potentially applying a CardUpgrade to the generated cards.
+In a general sense, this Trait causes the card to generate copies of itself when played potentially applying a CardUpgrade to the generated cards.
 
 This trait is best used with StackMode.ParamInt
 
@@ -135,6 +135,11 @@ Holdover
 Purge
 
 ## CardTraitShowCardTargets
+The only use of this card trait is for showing the number of targets the Card's effects can get as text at the bottom of the card.
+
+It causes the text "(# available)" to show up.
+
+A Good example is Channelsong.
 
 ## CardTraitSpellAffinity
 *Unused* Spell Affinity.
