@@ -191,41 +191,60 @@ This is a scaling CardTrait for parameters see the section of ScalingCardTrait p
 * ParamInt: multiplier
 
 ## CardTraitScalingReduceCost
+*Unused* Reduce (or increase) the cost of a card with this CardTrait.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingReturnConsumedCards
+*Unused* Doesn't interact with any card effects. When the card is played and discarded from being played. It seems to return consumed cards (in the order in which they were consumed?)
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingRewardGold
+The Gift of Gratitude effect. Does not interact with the CardEffect of a similar name. When the card is played and discarded from being played. Reward gold.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingTempCardUpgradeToCard
+This CardTrait is the same as CardTraitScalingByConsumedTempCardUpgradeToCard except the scaled amount is computed via a TrackedValue instead of the number of cards consumed. **Warning** Do not use this on a Monster Card as the monster card will scale all upgrades applied to any card.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitAttack
-**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
-This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If intending to use on a Monster Card use CardTraitScalingUpgradeUnitAttackSafely.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitHealth
 **WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
+* ParamInt: multiplier
+
 ## CardTraitScalingUpgradeUnitSize
 **WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
+* ParamInt: multiplier
+
 ## CardTraitScalingUpgradeUnitStatusEffect
 **WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitSelfPurge
 Purge
@@ -259,9 +278,9 @@ Unpurgebale.
 
 ## Generic Scaling Card Trait Parameters
 
-ParamTrackedValue:
-ParamEntryDuration:
-ParamCardType:
-ParamSubtype:
-ParamStatusEffects:
-ParamTeamType:
+ParamTrackedValue: Tracked variable
+ParamEntryDuration: Duration of the tracked variable to get.
+ParamCardType: Card Type restriction (may not make sense depending on TrackedValue)
+ParamSubtype: Subtype restriction (may not make sense depending on the TrackedValue)
+ParamStatusEffects: Status Effect Filter.
+ParamTeamType: Team type filter.
