@@ -94,6 +94,8 @@ This trait is the Doublestack effect.
 
 No parameters, the status effect doubling is hardcoded into the trait.
 
+Note that this trait can't be applied to a card multiple times. Some other traits don't account for this trait being present on a card multiple times.
+
 ## CardTraitLevelMonsterState
 Unused and does nothing. This seems to be part of a card level-up system that was scrapped.
 
@@ -126,7 +128,7 @@ This is a scaling CardTrait for parameters see the section of ScalingCardTrait p
 * ParamInt: Multiplier.
 
 ## CardTraitScalingAddDamage
-This Trait interacts with Damaging CardEffects and adds scaling damage. The base damage is given in the CardEffect(s) and this trait adds damage on top of that value. This trait can be added to a Monster card to adjust their attack damage as well.
+This Trait interacts with Damaging CardEffects and adds scaling damage. The base damage is given in the CardEffect(s) and this trait adds damage on top of that value. Note that the trait adjusts the damage of all Damaging CardEffects on the card. This trait can be added to a Monster card to adjust their attack damage as well.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
@@ -134,35 +136,59 @@ This is a scaling CardTrait for parameters see the section of ScalingCardTrait p
 * ParamFloat: Second Multiplier
 
 ## CardTraitScalingAddEnergy
-The exact effect of this trait is that if you play this card (and when it is discarded from being played) you gain energy. It doesn't interact with the CardEffects of the same name.
+The exact effect of this trait is that if you play this card (and when it is discarded from being played) you gain energy. It doesn't interact with the CardEffects with a similar name that AddEnergy.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 * ParamInt multiplier 
 
 ## CardTraitScalingAddStatusEffect
+This card trait interacts with any effects that apply status effects. It adds additional stacks (and if Doublestack'd multiplies that added amount by 2)
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingBuffDamage
+Only used by Bone Rattler. Interacts with `CardEffectBuffDamage` to **replace** the damage buff with the amount calculated from this trait. (Seems off that it doesn't consider the amount given in the CardEffect, but that's how the code works). So it doesn't add to the damage buff, it replaces it with the value from the TrackedValue and multiplier.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+*ParamInt: multiplier
 
 ## CardTraitScalingByConsumedTempCardUpgradeToCard
+**Warning** Do not add this card trait to a Monster card. Only intended to be added on Spell cards. Otherwise, the monster will apply the upgrade to ALL cards being upgraded.
+
+The Sacrificial Resurrection main effect. This card trait has some requirements to be used correctly.
+
+1. You must use CardEffectDiscardHand with DiscardMode.Consume as that is how it Scales the upgrade.
+2. There must be a CardEffect present that applies an upgrade to a card (since the hand must be discarded CardEffectAddBattleCard, CardEffectAddRunCard, or CardEffectAddTempCardUpgradeToNextDrawnCard + CardEffectDraw/Type are your choices)
+
+This Trait will multiply the stats (damage, health, healing, size) in the card upgrade by the number of consumed cards * multiplier * card upgrade value.
+However, it seems the status effect stats will be computed as follows (status effect stacks * ( consumed cards * multiplier - status effect stacks))
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingFeederRules
+Shroud Spike. This trait modifies the number of triggers in CardEffectFeederRules.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
+* ParamInt: multiplier
+
 ## CardTraitScalingHeal
+*Unused* Interacts with all healing effects and (seems to) replace the healing amount with the value given.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 ## CardTraitScalingHealTrain
+Only used by Boneshine. Interacts with CardEffectHealTrain and replaces the amount healed with the value computed.
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: multiplier
 
 ## CardTraitScalingReduceCost
 
