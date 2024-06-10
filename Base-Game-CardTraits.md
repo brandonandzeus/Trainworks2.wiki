@@ -48,7 +48,7 @@ Allows the card to only upgrade cards matching a type. (Though with CardUpgradeM
 * ParamCardType: Can only be set to Monster or Spell.
 
 ## CardTraitCopyOnPlay
-AKA Spellchain. Though not reusable since the TooltipText isn't overridable.
+AKA Spellchain. Though not reusable since the TooltipText isn't overridable (Will always say +1 ember and Purge)
 
 In a general sense, this Trait causes the card to generate copies of itself when played potentially applying a CardUpgrade to the generated cards.
 
@@ -87,7 +87,7 @@ Frozen the card stays in your hand at the end of the turn. It removes itself fro
 Piercing damage from this card ignores armor, damage shield, and spell shield.
 
 ## CardTraitIntrinsicState
-This trait is the Intrinsic effect. Card will appear in hand at the start of battle (up to Max hand size).
+This trait is the Intrinsic effect. The card will appear in hand at the start of battle (up to Max hand size).
 
 ## CardTraitJuice
 This trait is the Doublestack effect. 
@@ -95,7 +95,7 @@ This trait is the Doublestack effect.
 No parameters, the status effect doubling is hardcoded into the trait.
 
 ## CardTraitLevelMonsterState
-Unused. This seems to be part of a card level-up system that was scrapped.
+Unused and does nothing. This seems to be part of a card level-up system that was scrapped.
 
 ## CardTraitLimitedRange
 Pyrebound if you aren't playing this card in the room below the Pyre then it isn't playable.
@@ -106,6 +106,11 @@ Pyrebound if you aren't playing this card in the room below the Pyre then it isn
 Appears to be in use in the Sweetkin clan.
 
 ## CardTraitMultiplyDamageStatusEffectState
+*Unused by any cards in the game* This trait appears to multiply damage if the target has any of the status effects listed.
+It does not consider the number of stacks of the status effect, just if they have the status effect listed.
+
+* ParamFloat: Multiplier applied to damage if the target has any of the status effects listed (can apply multiple times).
+* ParamStatusEffects: Status effects to check.
 
 ## CardTraitPermafrost
 Permafrost. The card gains CardTraitFreeze when drawn (applied as a TemporaryTrait)
@@ -114,22 +119,87 @@ Permafrost. The card gains CardTraitFreeze when drawn (applied as a TemporaryTra
 Holdover
 
 ## CardTraitScalingAddCards
+The Awoken's Rail Spike trait. The exact effect of this trait is that if you play this card (and when it is discarded from being played) you draw cards. (The CardEffectDraw in Awoken's Rail Spike does nothing this trait is what is drawing the cards. In summary, this trait doesn't interact with CardEffectDraw).
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: Multiplier.
+
 ## CardTraitScalingAddDamage
+This Trait interacts with Damaging CardEffects and adds scaling damage. The base damage is given in the CardEffect(s) and this trait adds damage on top of that value. This trait can be added to a Monster card to adjust their attack damage as well.
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt: Multiplier
+* ParamFloat: Second Multiplier
+
 ## CardTraitScalingAddEnergy
+The exact effect of this trait is that if you play this card (and when it is discarded from being played) you gain energy. It doesn't interact with the CardEffects of the same name.
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+* ParamInt multiplier 
+
 ## CardTraitScalingAddStatusEffect
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingBuffDamage
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingByConsumedTempCardUpgradeToCard
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingFeederRules
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingHeal
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingHealTrain
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingReduceCost
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingReturnConsumedCards
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingRewardGold
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingTempCardUpgradeToCard
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingUpgradeUnitAttack
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingUpgradeUnitHealth
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingUpgradeUnitSize
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
+
 ## CardTraitScalingUpgradeUnitStatusEffect
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+
+This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 ## CardTraitSelfPurge
 Purge
@@ -159,3 +229,13 @@ Unplayable. Gives card a special look.
 
 ## CardTraitUnpurgable
 Unpurgebale.
+
+
+## Generic Scaling Card Trait Parameters
+
+ParamTrackedValue:
+ParamEntryDuration:
+ParamCardType:
+ParamSubtype:
+ParamStatusEffects:
+ParamTeamType:
