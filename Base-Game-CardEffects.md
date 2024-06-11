@@ -67,6 +67,57 @@
   * [CardEffectSynergizeStatusEffects](#cardeffectsynergizestatuseffects)
   * [CardEffectTransferAllStatusEffects](#cardeffecttransferallstatuseffects)
 
+## Targeting Reference.
+For all card effects targeting Characters. Here's an explanation of the targeting parameters.
+
+At the very least you'll need.
+
+* TargetMode: TargetMode enum value
+* TeamType: Enum flag setting. Can be Team.Type.None, Team.Type.Heroes, Team.Type.Monsters, or (Team.Type.Heroes | Team.Type.Monsters)
+
+Now if the TargetMode is not one of (Self, LastAttackedCharacter, LastFeederCharacter, Pyre, LastTargetedCharacters, Tower, or LastAttackerCharacter) these additional parameters can be used.
+
+* IgnoreDead: Filters out dead characters.
+* TargetModeStatusEffectsFilter: Filter out characters without all of the status effects specified
+* TargetModeHealthFilter: Filter out characters not matching the health filter Can be Both (default), Damaged (HP != MaxHP), or Undamaged (Hp == MaxHP)
+* TargetIgnoreBosses: Filters out Enemies with  IsMiniboss and IsOuterTrainBoss set.
+* TargetIgnorePyre: Filter out the Pyre
+* TargetSubtype: Filter out Characters without the given subtype.
+
+### TargetMode explanation.
+
+Character targeting modes:
+
+* Room - Combined with TeamType targets all units in a room. (Ex TargetMode = Room, TeamType = Monsters is target all monsters in the room)
+* RandomInRoom - A single random target is selected from those available.
+* FrontInRoom - The unit in front is selected.
+* RoomHealTargets - Like room, except filters out units that can't be healed.
+* Self - Not valid if this is played from a effect that is not from a Characters trigger effect. If was called from within a CharacterTrigger Self will be the character who has been triggered.
+* LastAttackedCharacter - The last character who has been attacked
+* FrontWithStatus - (*head scratch*) This one is a little funky. You can do this with TargetModeStatusEffectsFilter + FrontInRoom. A statusId is given via ParamStr to indicate the status. I also note that no CardEffect in the base game uses this and the downsides of using ParamStr here is that this TargetMode can't be used with a CardEffect that uses ParamStr. So don't use this.
+* Tower - All characters on the Train. Note that this doesn't perform any filtering (other than Team.Type) using the above parameters.
+* BackInRoom - The unit in the back is selected.
+* DropTargetCharacter - This one just means the character selected when the card was played. Only valid for non monster cards.
+* Weakest - Targets the weakest character (the one with the least amount of HP)
+* LastAttackerCharacter - Target the last character who has attacked.
+* LastFeederCharacter - Target the last character who ate a morsel
+* Pyre - Target the pyre
+* LastTargetedCharacters - Target the last characters targeted. Very useful for followup effects if the first CardEffect Targetted DropTargetCharacter
+* LastDamagedCharacters - Target the characters who were last damaged.
+* LastSpawnedMorsel - Target the last spawned morsel unit.
+
+Card targeting modes are as follows:
+
+* DrawPile - Target all cards in the DrawPile
+* Discard - Target all cards in the DiscardPile
+* Exhaust - Target all cards in the ConsumePile
+* Eaten - Target all cards in the EatenPile
+* Hand - Target all cards in your hand
+* LastDrawnCard - Target the last card drawn
+
+All other target related parameters are ignored if TargetMode is set to these types.
+
+
 ## CardEffectAddBattleCard
   Card effect that creates and add cards from a card pool to a Card Pile potentially applying a CardUpgrade to the cards added. The card lasts for the current combat.
 
