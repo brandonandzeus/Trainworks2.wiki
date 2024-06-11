@@ -35,9 +35,16 @@ Will have their cost modified by the parameter.
 
 * ParamInt: Cost modifier
 
-
 ## RoomStateEnergyModifier
+Modifies the amount of ember the player has either increasing or decreasing.
+
+* ParamInt: Energy modifier.
+
 ## RoomStateFirstSpellCostModifier
+*Unused* Modifies the cost of the first Spell cast this turn.
+
+* ParamInt: Cost modifier.
+
 ## RoomStateFriendlyDamageMultiplierModifier
 ## RoomStateFriendlyDamagePerCorruptionModifier
 ## RoomStateHandSizeModifier
