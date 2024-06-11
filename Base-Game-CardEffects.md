@@ -101,7 +101,7 @@ Character targeting modes:
 * Weakest - Targets the weakest character (the one with the least amount of HP)
 * LastAttackerCharacter - Target the last character who has attacked.
 * LastFeederCharacter - Target the last character who ate a morsel
-* Pyre - Target the pyre
+* Pyre - Target the pyre. Using this TargetMode will scroll the camera to the Pyre room when the effect fires.
 * LastTargetedCharacters - Target the last characters targeted. Very useful for followup effects if the first CardEffect Targetted DropTargetCharacter
 * LastDamagedCharacters - Target the characters who were last damaged.
 * LastSpawnedMorsel - Target the last spawned morsel unit.
