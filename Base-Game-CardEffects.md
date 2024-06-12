@@ -68,6 +68,8 @@
   * [CardEffectTransferAllStatusEffects](#cardeffecttransferallstatuseffects)
 
 ## Targeting Reference.
+
+### Targeting Characters
 For all card effects targeting Characters. Here's an explanation of the targeting parameters.
 
 At the very least you'll need.
@@ -84,9 +86,7 @@ Now if the TargetMode is not one of (Self, LastAttackedCharacter, LastFeederChar
 * TargetIgnorePyre: Filter out the Pyre
 * TargetSubtype: Filter out Characters without the given subtype.
 
-### TargetMode explanation.
-
-Character targeting modes:
+#### Character TargetMode explanations.
 
 * Room - Combined with TeamType targets all units in a room. (Ex TargetMode = Room, TeamType = Monsters is target all monsters in the room)
 * RandomInRoom - A single random target is selected from those available.
@@ -106,7 +106,7 @@ Character targeting modes:
 * LastDamagedCharacters - Target the characters who were last damaged.
 * LastSpawnedMorsel - Target the last spawned morsel unit.
 
-Card targeting modes are as follows:
+### Card Targeting modes
 
 * DrawPile - Target all cards in the DrawPile
 * Discard - Target all cards in the DiscardPile
@@ -115,7 +115,7 @@ Card targeting modes are as follows:
 * Hand - Target all cards in your hand
 * LastDrawnCard - Target the last card drawn
 
-All other target related parameters are ignored if TargetMode is set to these types.
+All other target-related parameters are ignored if TargetMode is set to these types. Some of the card effects may use the target parameters to filter out cards from the targetCards list.
 
 
 ## CardEffectAddBattleCard
