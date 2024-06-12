@@ -91,19 +91,19 @@ Now if the TargetMode is not one of (Self, LastAttackedCharacter, LastFeederChar
 * Room - Combined with TeamType targets all units in a room. (Ex TargetMode = Room, TeamType = Monsters is target all monsters in the room)
 * RandomInRoom - A single random target is selected from those available.
 * FrontInRoom - The unit in front is selected.
-* RoomHealTargets - Like room, except filters out units that can't be healed.
+* RoomHealTargets - Like room, except filters out units that can't be healed. Currently only used by healing enemy units.
 * Self - Not valid if this is played from a effect that is not from a Characters trigger effect. If was called from within a CharacterTrigger Self will be the character who has been triggered.
-* LastAttackedCharacter - The last character who has been attacked
-* FrontWithStatus - (*head scratch*) This one is a little funky. You can do this with TargetModeStatusEffectsFilter + FrontInRoom. A statusId is given via ParamStr to indicate the status. I also note that no CardEffect in the base game uses this and the downsides of using ParamStr here is that this TargetMode can't be used with a CardEffect that uses ParamStr. So don't use this.
-* Tower - All characters on the Train. Note that this doesn't perform any filtering (other than Team.Type) using the above parameters.
+* LastAttackedCharacter - The last character who has been attacked. (Think: Coldcaelia's Strike: Apply Frosbite effect)
+* FrontWithStatus - (*head scratch*) This one is a little funky. You can do this with TargetModeStatusEffectsFilter + FrontInRoom. A statusId is given via ParamStr to indicate the status. I also note that no CardEffect in the base game uses this and the downsides of using ParamStr here is that this TargetMode can't be used with a CardEffect that uses ParamStr. **So don't use this.**
+* Tower - All characters on the Train. Note that this doesn't perform any filtering (other than Team.Type) using the above parameters. (Think: Shadowbox)
 * BackInRoom - The unit in the back is selected.
 * DropTargetCharacter - This one just means the character selected when the card was played. Only valid for non monster cards.
 * Weakest - Targets the weakest character (the one with the least amount of HP)
-* LastAttackerCharacter - Target the last character who has attacked.
+* LastAttackerCharacter - Target the last character who has attacked. (Think: Glugsider's Revenge effect).
 * LastFeederCharacter - Target the last character who ate a morsel
 * Pyre - Target the pyre. Using this TargetMode will scroll the camera to the Pyre room when the effect fires.
-* LastTargetedCharacters - Target the last characters targeted. Very useful for followup effects if the first CardEffect Targetted DropTargetCharacter
-* LastDamagedCharacters - Target the characters who were last damaged.
+* LastTargetedCharacters - Target the last characters targeted. Very useful for follow-up effects if the first CardEffect Targetted DropTargetCharacter. **Can not be present as the target mode of the first CardEffect**
+* LastDamagedCharacters - Target the characters who were last damaged. **This TargetMode is unused by any effects in the game.** This is slightly differeted from LastAttackedCharacters, as the code appears to check if the character was damaged by the last action.
 * LastSpawnedMorsel - Target the last spawned morsel unit.
 
 ### Card Targeting modes
