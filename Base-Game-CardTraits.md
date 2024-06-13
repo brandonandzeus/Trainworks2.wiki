@@ -235,18 +235,19 @@ This is a scaling CardTrait for parameters see the section of ScalingCardTrait p
 ## CardTraitScalingUpgradeUnitSize
 **WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitSizeSafely](Trainworks-CustomEffects#cardtraitscalingupgradeunitsizesafely).
 
-
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 * ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitStatusEffect
-**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitStatusEffectSafely]((Trainworks-CustomEffects#cardtraitscalingupgradeunitstatuseffectsafely).
+**This CardTrait is unused in the base game seems to be bugged in it's usage requires the card to apply a CardUpgrade to the unit for the trait to kick in.**
 
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitStatusEffectSafely](Trainworks-CustomEffects#cardtraitscalingupgradeunitstatuseffectsafely).
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 * ParamInt: multiplier
+* ParamStatusEffects: Status effects to append to the CardUpgrade to the unit. Note that the count of each StatusEffectStackData is ignored and replaced with the scaled value from the tracked value.
 
 ## CardTraitSelfPurge
 Purge
