@@ -1,5 +1,24 @@
 # Trainworks CustomEffects Reference.
 
+
+## Card Effects
+
+### CardEffectAddCardUpgradeToTargetCards
+_As of Trainworks 2.4.0_
+
+A much-improved version of CardEffectAddTempCardUpgradeToCardsInHand. The base game card effect has several limitations and bugs:
+
+* Hardcoded to target cards in hand only.
+* Can't be used within CharacterTrigger Effects. It will crash due to a Null reference exception.
+* Can't be used with Scaling CardTraits. It has a bug in that the scaling card trait keeps reapplying itself to the CardUpgrade.
+
+This CardEffect also allows you to choose whether to apply the upgrade to the card as a temporary CardUpgrade or permanently.
+
+The parameters are as follows:
+* TargetMode: One of (DrawPile, Eaten, Discard, Exhaust, LastDrawnCard, SelfCard, SelfCard.Invert(), or Hand)
+* ParamCardUpgrade: CardUpgrade to apply. The Filters within the CardUpgrade will be used to filter out cards from the target cards.
+* ParamBool: True to apply the CardUpgrade permanently, False for a temporary CardUpgrade.
+
 ## Card Traits
 
 ### CardTraitScalingUpgradeUnitAttackSafely
@@ -49,4 +68,7 @@ Example: TargetMode.DropTargetCharacter.Invert() with Team.Type.Monsters will ta
 
 
 ### Card Target Modes.
-  * SelfCard: Returns the card currently playing effects. Like self, but for cards.
+  Unless otherwise specified card target modes can not be inverted
+
+  * SelfCard: Returns the card currently playing effects. Like self, but for cards. (Can be inverted)
+  * Hand: Now working! previously this wouldn't fill the targetCards in CardEffectParams.
