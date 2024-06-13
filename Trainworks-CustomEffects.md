@@ -1,0 +1,34 @@
+# Trainworks CustomEffects Reference.
+
+## Card Traits
+
+### CardTraitScalingUpgradeUnitAttackSafely
+A safe version of [CardTraitScalingUpgradeUnitAttack](Base-Game-CardTraits#cardtraitscalingupgradeunitattack) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
+
+This is a scaling CardTrait for parameters see the section of [ScalingCardTrait parameters](Base-Game-CardTraits#generic-scaling-card-trait-parameters).
+
+* ParamInt: Multiplier
+* ParamCardUpgradeData: CardUpgrade that should be scaled.
+
+### CardTraitScalingUpgradeUnitHealthSafely
+A safe version of [CardTraitScalingUpgradeUnitHealth](Base-Game-CardTraits#cardtraitscalingupgradeunithealth) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
+
+* ParamInt: Multiplier
+* ParamCardUpgradeData: CardUpgrade that should be scaled.
+
+### CardTraitScalingUpgradeUnitSizeSafely
+A safe version of [CardTraitScalingUpgradeUnitSize](Base-Game-CardTraits#cardtraitscalingupgradeunitsize) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
+
+* ParamInt: Multiplier
+* ParamCardUpgradeData: CardUpgrade that should be scaled.
+
+### CardTraitScalingUpgradeUnitStatusEffectSafely
+A safe version of [CardTraitScalingUpgradeUnitStatusEffect](Base-Game-CardTraits#cardtraitscalingupgradeunitstatuseffect) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
+
+* ParamInt: Multiplier
+* ParamCardUpgradeData: CardUpgrade that should be scaled.
+* ParamStatusEffects: Status effects to append to the CardUpgrade to the unit. Note that the count of each StatusEffectStackData is ignored and replaced with the scaled value from the tracked value.
+
+
+
+## Target Modes
