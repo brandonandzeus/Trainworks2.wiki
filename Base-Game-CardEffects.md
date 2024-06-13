@@ -182,7 +182,7 @@ All other target-related parameters are ignored if TargetMode is set to these ty
   * ParamInt: Multiplier.
 
 ## CardEffectAddTempCardUpgradeToCardsInHand
- A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning** this card effect can not be present in a Character's trigger effects.
+ A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning! This card effect can not be present in a Character's trigger effects.**
 
   * ParamCardUpgradeData: Card Upgrade to apply.
 
