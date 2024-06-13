@@ -6,7 +6,7 @@
 ### CardEffectAddCardUpgradeToTargetCards
 _As of Trainworks 2.4.0_
 
-A much-improved version of CardEffectAddTempCardUpgradeToCardsInHand. The base game card effect has several limitations and bugs:
+A much-improved generic version of [CardEffectAddTempCardUpgradeToCardsInHand](Base-Game-CardEffects#cardeffectaddtempcardupgradetocardsinhand). The base game card effect has several limitations and bugs:
 
 * Hardcoded to target cards in hand only.
 * Can't be used within CharacterTrigger Effects. It will crash due to a Null reference exception.
