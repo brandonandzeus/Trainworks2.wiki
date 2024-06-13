@@ -49,4 +49,4 @@ Example: TargetMode.DropTargetCharacter.Invert() with Team.Type.Monsters will ta
 
 
 ### Card Target Modes.
-* SelfCard: Returns the card currently playing effects. Like self, but for cards.
+  * SelfCard: Returns the card currently playing effects. Like self, but for cards.
