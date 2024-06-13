@@ -280,9 +280,9 @@ Unpurgebale.
 
 ## Generic Scaling Card Trait Parameters
 
-ParamTrackedValue: Tracked variable
-ParamEntryDuration: Duration of the tracked variable to get.
-ParamCardType: Card Type restriction (may not make sense depending on TrackedValue)
-ParamSubtype: Subtype restriction (may not make sense depending on the TrackedValue)
-ParamStatusEffects: Status Effect Filter.
-ParamTeamType: Team type filter.
+* ParamTrackedValue: Tracked variable
+* ParamEntryDuration: Duration of the tracked variable to get.
+* ParamCardType: Card Type restriction (may not make sense depending on TrackedValue)
+* ParamSubtype: Subtype restriction (may not make sense depending on the TrackedValue)
+* ParamStatusEffects: Status Effect Filter (may not make sense depending on the TrackedValue)
+* ParamTeamType: Team type filter (may not make sense depending on the TrackedValue)
