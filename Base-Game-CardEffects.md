@@ -184,6 +184,8 @@ All other target-related parameters are ignored if TargetMode is set to these ty
 ## CardEffectAddTempCardUpgradeToCardsInHand
  A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning! This card effect can not be present in a Character's trigger effects.**
 
+  **Warning this CardEffect has a bug if used with a Scaling CardTrait. The effects from the scaling CardTrait will cascade and end up being applied multiple times**
+
   * ParamCardUpgradeData: Card Upgrade to apply.
 
 ## CardEffectAddTempCardUpgradeToDeckScreenChosenCard
