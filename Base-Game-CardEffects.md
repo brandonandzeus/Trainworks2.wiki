@@ -311,9 +311,10 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   * ParamStr: Subtype Id
 
 ## CardEffectDamagePerTargetAttack
-  Deals damage to target units equal to the sum of each target's attack times a multiplier. **Unused by any cards / effects in the base game**
+  Deals damage to target units equal to the sum of each target's attack times a multiplier. **Unused by any cards/effects in the base game**
 
-  **Warning Spell cards using this card effect is not eligible for Tethy's Conduit route's spell cost reduction for damaging spell cards**
+  **Warning Spell cards using this card effect are not eligible for Tethy's Conduit route's spell cost reduction for damaging spell cards**
+  **Warning interestingly enough cards using this card effect are eligible for Edge Prior's healing spell cost reduction effect**
 
   * ParamInt: Damage multiplier
 
