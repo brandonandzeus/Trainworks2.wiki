@@ -31,7 +31,7 @@ A safe version of [CardTraitScalingUpgradeUnitStatusEffect](Base-Game-CardTraits
 
 
 ## Target Modes
-* As of Trainworks 2.4.0*
+_As of Trainworks 2.4.0_
 
 ### Character Target Modes.
 * Strongest: The unit with the most attack from the list of valid targets is selected. If multiple targets fit the condition then the frontmost is selected.
