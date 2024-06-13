@@ -153,11 +153,11 @@ All other target-related parameters are ignored if TargetMode is set to these ty
   Another basic CardEffect. Applies a status effect.
 
   1. Applies a status effect.
-    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   2. Applies a random status effect from a list
-    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
@@ -166,11 +166,11 @@ All other target-related parameters are ignored if TargetMode is set to these ty
 *Doesn't seem to be used*. Similar to CardEffectAddStatusEffect except the next monster spawned gets the status effect.
 
   1. Applies a status effect to next monster spawned.
-    * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   2. Applies a random status effect to next monster spawned from a list
-    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be applied at random. Each entry is equally likely.
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
@@ -222,17 +222,17 @@ This CardEffect is specific to Heaven's Aid Spell Copy upgrade. Adds 1 copy of i
   Sets the amount of Charged Echoes on the floor. Potentially adding or subtracting charged echoes.
 
   1. Fill the floor with Charged Echoes to the Maximum
-     * ParamBool: True
-     * ParamInt: any negative value
+       * ParamBool: True
+       * ParamInt: any negative value
   2. Add Charged Echoes onto the floor
-     * ParamBool: True
-     * ParamInt: Amount of Charged Echoes to add.
+       * ParamBool: True
+       * ParamInt: Amount of Charged Echoes to add.
   3. Remove all Charged Echoes from the floor
-     * ParamBool: False
-     * ParamInt: any negative value
+       * ParamBool: False
+       * ParamInt: any negative value
   4. Remove Charged Echoes from the floor
-     * ParamBool: False
-     * ParamInt: Amount of Charged Echoes to remove.
+       * ParamBool: False
+       * ParamInt: Amount of Charged Echoes to remove.
 
 ## CardEffectAdjustEnergy
   Adjusts the amount of ember for the current turn (or next turn) depending on when this effect fires.
@@ -302,8 +302,7 @@ Many awoken units that spawn with extra hp make use of this card effect.
   Card effect exclusive to Shardtail Queen's Imperialist route. Kills monsters matching a subtype then deals damage to all hero units equal to *killed units times ParamInt*.
 The killing step of this card effect will not kill Minibosses, Bosses, Champions, or the Pyre.
   
-**Warning Spell cards using this card effect is not eligible for Tethy's Conduit route's spell cost reduction for damaging spell cards**
-
+**Warning Spell cards using this card effect are not eligible for Tethy's Conduit route's spell cost reduction for damaging spell cards**
 
   * TargetMode: **Must be set to Room**
   * TeamType: **Must be set to Heroes | Monsters**
@@ -319,9 +318,9 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   * ParamInt: Damage multiplier
 
 ## CardEffectDespawnCharacter
-  Despawns a character with a counter. Mainly used by Daedalus's Explosives, Archus's Darkshards, and the Collector. Removes the unit from the train silently.
+  Despawns a character with a counter. Mainly used by Daedalus's Explosives, Archus's Darkshards, and the Collector. Removes the unit from the train silently. **Note this effect doesn't reset itself so if intending to use multiple times the counter needs to be reset or the effect needs to be reset**
 
-  * ParamInt: Initial counter, each time this effect is ran decreases the counter by 1. When it drops to below 0 the unit is despawned.
+  * ParamInt: Initial counter, each time this effect is run, it decreases the counter by 1. When it drops to below 0 the unit is despawned.
 
 ## CardEffectDiscardHand
   Discards your entire hand (potentially moving discarded cards to the Consume Pile). The implementation of this card effect discards each card in your hand one by one. This card effect also stores the number of cards consumed.
@@ -348,7 +347,7 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   Like CardEffectDraw, it attempts to draw cards of a specific type. It will also pick a card out of the discard if no cards matching the type exist in the DrawPile.
 
   * ParamInt: Number of cards to draw.
-  * TargetCardType: (Required) Type of card to draw (Must be one of Spell,Monster,Blight,Junk)
+  * TargetCardType: (Required) Type of card to draw (Must be one of Spell, Monster, Blight, Junk)
 
 ## CardEffectEnchant
   Sets up an Enchanter effect. An Enchanter is a unit that gives a temporary status effect to units on the same floor. If the unit is killed or the other units are moved from the floor, they lose the status effect given to them by the enchanter. Note that this effect should be placed in a CharacterTrigger of type `AfterSpawnEnchant`. Note that if the status effect given is stackable if additional units are spawned (moved) onto the floor all units will receive an additional stack of the enchanter's status effect (This may not be intended depending on your needs).
@@ -428,7 +427,7 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
       * ParamMultiplier: Multiplier
 
 ## CardEffectHealAndDamageRelative
-  Restoration Detonation's effect: The target selected is healed. The amount healed is then multiplied by 5, and the front unit of the opposite team takes that amount of damage.
+  Restoration Detonation's effect: The target selected is healed. The amount healed is then multiplied by 5, and the front unit (Hardcoded) of the opposite team takes that amount of damage.
 
   1. Heals for ParamInt
       * UseIntRange: False
@@ -448,13 +447,13 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   Simply kills a unit. This is different from CardEffectSacrifice in that the latter requires a target sacrifice in order for the card to be playable. This card effect doesn't have any restrictions.
 
 ## CardEffectModifyCardCost
-  Card effect that simply applies a CardUpgrade to reduce (or increase) the cost of cards matching card type in hand.
+  Card effect that simply applies a CardUpgrade to reduce (or increase) the cost of cards matching card type in hand. This is the signature effect of Archus' Looming Darkshard.
 
   * ParamInt: Cost reduction amount (negative to increase cost).
   * TargetCardType: CardType enum value.
 
 ## CardEffectModifyInkVariable
-  Card effect that modifies an Ink story (Cavern Event) variable.
+  Card effect that modifies an Ink story (Cavern Event) variable. Signature effect of Good Ol' Wingmaker.
 
   * ParamStr: Ink variable name
   * ParamInt: Amount to increase or decrease variable by.
@@ -478,11 +477,11 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   Card effect that multiplies the number of stacks of a singular status effect.
 
   1. Multiplies a status effect.
-    * ParamStatusEffects: **Must be size 1**. Status Effect and count is the multiplier for status effect.
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **Must be size 1**. Status Effect and count is the multiplier for status effect.
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   2. Multiplies a random status effect from a list
-    * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be multiplied at random. Each entry is equally likely. The count indicates the multiplier
-    * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
+      * ParamStatusEffects: **If size is > 1**.  The list of Status effects that can be multiplied at random. Each entry is equally likely. The count indicates the multiplier
+      * ParamInt: Percent Chance to apply status effect (100% if ParamInt = 0)
   * [Optional] Multiply Status Effect Stacks added based on status effects (Must be used part of a CharacterTrigger)
       * UseStatusEffectStackMultipler: True
       * StatusEffectStackMultiplier: Status effect stacks applied are multiplied by the triggered Character's number of status effects stacks of the status provided.
