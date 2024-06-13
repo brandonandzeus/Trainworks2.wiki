@@ -219,28 +219,30 @@ This is a scaling CardTrait for parameters see the section of ScalingCardTrait p
 * ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitAttack
-**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If intending to use on a Monster Card use CardTraitScalingUpgradeUnitAttackSafely.
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitAttackSafely](Trainworks-CustomEffects#cardtraitscalingupgradeunitattacksafely).
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 * ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitHealth
-**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitHealthSafely](Trainworks-CustomEffects#cardtraitscalingupgradeunithealthsafely).
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 * ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitSize
-**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitSizeSafely](Trainworks-CustomEffects#cardtraitscalingupgradeunitsizesafely).
+
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
 * ParamInt: multiplier
 
 ## CardTraitScalingUpgradeUnitStatusEffect
-**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace.
+**WARNING** Do not use this CardTrait on a monster card. Or you will create a Kinhost Carapace. If unaware, Kinhost Carapace in the base game has an issue since each Card Upgrade he applies will be scaled with its "When Played" effect. The base game's Heaven's Aid upgrade does this currently. If intending to use on a Monster Card use [CardTraitScalingUpgradeUnitStatusEffectSafely]((Trainworks-CustomEffects#cardtraitscalingupgradeunitstatuseffectsafely).
+
 
 This is a scaling CardTrait for parameters see the section of ScalingCardTrait parameters.
 
