@@ -184,7 +184,7 @@ All other target-related parameters are ignored if TargetMode is set to these ty
 ## CardEffectAddTempCardUpgradeToCardsInHand
  A card effect that applies a CardUpgrade to all cards currently in your hand. **Warning! This card effect can not be present in a Character's trigger effects.**
 
-  **Warning this CardEffect has a bug if used with a Scaling CardTrait. The effects from the scaling CardTrait will cascade and end up being applied multiple times**
+  **Warning this CardEffect has a bug if used with a Scaling CardTrait. The effects from the scaling CardTrait will cascade and end up being applied multiple times** See [CardEffectAddCardUpgradeToTargetCards]() for a much-improved version of this card effect allowing you to upgrade cards from any location (or itself) and rather to apply the upgrade temporarily or permanently, and can be used within a Character trigger.
 
   * ParamCardUpgradeData: Card Upgrade to apply.
 
@@ -203,7 +203,8 @@ All other target-related parameters are ignored if TargetMode is set to these ty
 
   * ParamCardUpgradeData: Card Upgrade to apply. (Note that the integral fields and StatusEffectUpgrades should only be set).
     That is BonusDamage, BonusHP, CostReduction, XCostReduction, BonusHeal, BonusSize, and StatusEffectUpgrades.
-    Specifically for this effect during combat, applying an upgrade with any other parameters set will break the game as those fields (ex. CharacterTriggers) aren't cached. A CustomEffect that sets ApplyInPreviewMode = false and applies the upgrade can be a workaround.
+    Specifically for this effect during combat, applying an upgrade with any other parameters set will break the game as those fields (ex. CharacterTriggers) aren't cached. A CustomEffect that sets ApplyInPreviewMode = false and applies the upgrade can be a workaround. **NOTE* CardUpgradeData.Filters is ignored here.
+
 
 ## CardEffectAddTempSwapStats
   Applies a CardUpgrade to targets that swaps their Attack Damage (or Healing Amount) and Health.
