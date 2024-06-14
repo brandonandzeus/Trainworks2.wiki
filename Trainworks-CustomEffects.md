@@ -19,6 +19,20 @@ The parameters are as follows:
 * ParamCardUpgrade: CardUpgrade to apply. The Filters within the CardUpgrade will be used to filter out cards from the target cards.
 * ParamBool: True to apply the CardUpgrade permanently, False for a temporary CardUpgrade.
 
+### CardEffectAddCardUpgradeToTargetUnits
+_As of Trainworks 2.4.0_
+
+A less-quirky improved version of [CardEffectAddTempCardUpgradeToUnits](Base-Game-CardEffects#cardeffectaddtempcardupgradetounits). The base game card effect has a few quirks:
+
+* The game marks several upgrades as isUnitSynthesisUpgrade extraneously. This seems to be a bandage the devs made to fix Kinhost Carapace. This version does not check this.
+
+This CardEffect also allows you to choose whether to apply the upgrade as a temporary CardUpgrade or permanently.
+Note that this version still ignores the value of CardUpgradeData.Filters.
+
+The parameters are as follows:
+* ParamCardUpgrade: CardUpgrade to apply. The Filters within the CardUpgrade will be used to filter out cards from the target cards.
+* ParamBool: True to apply the CardUpgrade permanently, False for a temporary CardUpgrade.
+
 ## Card Traits
 
 ### CardTraitScalingUpgradeUnitAttackSafely
@@ -56,9 +70,9 @@ _As of Trainworks 2.4.0_
 * Strongest: The unit with the most attack from the list of valid targets is selected. If multiple targets fit the condition then the frontmost is selected.
 * StrongestExcludingSelf: Like the above, but selfTarget (The character who triggered the effect) can not be selected. This TargetMode is only valid within a CharacterTriggerData's Effects.
 
-* Invert: Any previous TargetMode (including the ones above) can be inverted. In this case the following happens.
+* Invert: Any previous TargetMode (including the ones above) can be inverted. In this case, the following happens.
 
-   * We take the list of all characters selected by Team Type. Lets call this Set A
+   * We take the list of all characters selected by Team Type. Let's call this Set A
    * Any targets from the original target mode  This is Set B.
    * The set difference between A - B will be the targets selected.
 
