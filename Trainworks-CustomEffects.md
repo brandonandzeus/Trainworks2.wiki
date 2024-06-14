@@ -121,29 +121,28 @@ Any TargetMode can be inverted by calling the Invert() function on the TargetMod
 
 Examples: 
 
-1. 
+1. Target every Monster unit that wasn't selected when the card was played.
 ```
 TargetMode = TargetMode.DropTargetCharacter.Invert(),
 TeamType = Team.Type.Monsters,
 ```
 
-This will target any Monster unit that wasn't selected when the card was played.
 
-2. 
+2. Target every unit on the floor that is not a Train Steward.
 ```
 TargetMode = TargetMode.Room.Invert(),
 TeamType = Team.Type.Monsters | Team.Type.Heroes,
 TargetCharacterSubtype = VanillaSubtypeIDs.Steward,
 ```
 
-This will target any unit on the floor that is not a Train Steward.
 
-3.
+
+3. All heroes on the floor except the weakest hero unit with spikes.
 ```
 TargetMode = TargetMode.Weakest.Invert(),
 TeamType = Team.Type.Heroes,
 TargetModeStatusEffectsFilter = {VanillaStatusEffectIDs.Spikes}
 ```
 
-All heroes on the floor except the weakest hero unit with spikes.
+
 
