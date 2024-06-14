@@ -63,6 +63,36 @@ A safe version of [CardTraitScalingUpgradeUnitStatusEffect](Base-Game-CardTraits
 * ParamStatusEffects: Status effects to append to the CardUpgrade to the unit. Note that the count of each StatusEffectStackData is ignored and replaced with the scaled value from the tracked value.
 
 
+## Room Modifiers
+
+### RoomStateDamageSpellCostModifier
+_As of Trainworks 2.4.0_
+
+A more correct, less quirky, genericized version of the base game room modifier of a similar name which had quirks.
+
+This version checks the following
+* If the card is a spell. If not then the cost isn't modified
+* If the card has any effects that are damaging (CardEffectDamage, CardEffectDamageByUnitsKilled, CardEffectDamagePerTargetAttack, CardEffectHealAndDamageRelative)
+* OR If the card has a CardTriggerEffect.OnCast with a CardEffect that is damaging (see list above).
+
+This RoomModifier can be extended by mods by adding to the list of Damaging CardEffects via adding to `RoomStateDamageSpellCostModifier.DamagingCardEffects`
+
+* ParamInt: Spell cost modifier.
+
+### RoomStateHealSpellCostModifier
+_As of Trainworks 2.4.0_
+
+A more correct, less quirky, genericized version of the base game room modifier of a similar name which had quirks.
+
+This version checks the following
+* If the card is a spell. If not then the cost isn't modified
+* If the card has any effects that are healing (CardEffectHeal and its subclasses)
+* OR If the card has a CardTriggerEffect.OnCast with a CardEffect that are healing (see list above).
+
+This RoomModifier can be extended by mods by adding to the list of Healing CardEffects via adding to `RoomStateHealSpellCostModifier.OtherHealingCardEffects`
+
+* ParamInt: Spell cost modifier.
+
 ## Target Modes
 _As of Trainworks 2.4.0_
 
