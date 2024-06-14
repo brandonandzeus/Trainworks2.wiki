@@ -100,19 +100,50 @@ _As of Trainworks 2.4.0_
 * Strongest: The unit with the most attack from the list of valid targets is selected. If multiple targets fit the condition then the frontmost is selected.
 * StrongestExcludingSelf: Like the above, but selfTarget (The character who triggered the effect) can not be selected. This TargetMode is only valid within a CharacterTriggerData's Effects.
 
-* Invert: Any previous TargetMode (including the ones above) can be inverted. In this case, the following happens.
-
-   * We take the list of all characters selected by Team Type. Let's call this Set A
-   * Any targets from the original target mode  This is Set B.
-   * The set difference between A - B will be the targets selected.
-
-Any TargetMode can be inverted by calling the Invert() function on the TargetMode.
-
-Example: TargetMode.DropTargetCharacter.Invert() with Team.Type.Monsters will target any Monster unit that wasn't selected when the card was played.
-
 
 ### Card Target Modes.
   Unless otherwise specified card target modes can not be inverted
 
-  * SelfCard: Returns the card currently playing effects. Like self, but for cards. (Can be inverted)
+  * PlayedCard: Returns the card currently playing effects. Like self, but for cards. (Can be inverted)
   * Hand: Now working! previously this wouldn't fill the targetCards in CardEffectParams.
+
+### Inverted Target Modes
+Any previous TargetMode (including the ones above) can be inverted. In this case, the following happens.
+
+* For Character Target Modes
+   * We take the list of all characters selected by Team Type. Let's call this Set A
+   * Any targets from the original target mode  This is Set B.
+   * The set difference between A - B will be the targets selected.
+* For Card Target Modes
+   * Only PlayedCard can be inverted. All Cards in hand except the played card are selected.
+
+Any TargetMode can be inverted by calling the Invert() function on the TargetMode.
+
+Examples: 
+
+1. 
+```
+TargetMode = TargetMode.DropTargetCharacter.Invert(),
+TeamType = Team.Type.Monsters,
+```
+
+This will target any Monster unit that wasn't selected when the card was played.
+
+2. 
+```
+TargetMode = TargetMode.Room.Invert(),
+TeamType = Team.Type.Monsters | Team.Type.Heroes,
+TargetCharacterSubtype = VanillaSubtypeIDs.Steward,
+```
+
+This will target any unit on the floor that is not a Train Steward.
+
+3.
+```
+TargetMode = TargetMode.Weakest.Invert(),
+TeamType = Team.Type.Heroes,
+TargetModeStatusEffectsFilter = {VanillaStatusEffectIDs.Spikes}
+```
+
+All heroes on the floor except the weakest hero unit with spikes.
+
