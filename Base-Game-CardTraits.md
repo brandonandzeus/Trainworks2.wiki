@@ -103,7 +103,7 @@ Unused and does nothing. This seems to be part of a card level-up system that wa
 Pyrebound if you aren't playing this card in the room below the Pyre then it isn't playable.
 
 ## CardTraitMagneticState
-*Unused in base game* Magnetic. Appears to be similar to Holdover, except you always draw the card even if you didn't play it. (I guess from reading the code).
+*Unused in base game* Magnetic. Appears to be similar to Holdover, except you always draw the card even if you didn't play it the previous turn.  The magnetic card is drawn in addition to your normal card draw. (I guess from reading the code).
 
 Appears to be in use in the Sweetkin clan.
 
