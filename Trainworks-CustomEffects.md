@@ -71,6 +71,7 @@ A genericized version of CardEffectRandomDiscard. The former was hard coded to t
 This will trigger CardTriggerType.OnDiscard as the implementation will move the card to the deck, draw it, then discard it.
 
 * TargetCardType: if set filters out cards from targetCards.
+* TargetCharacterSubtype: If TargetCardType is Monster additional filtering based on subtype.
 * ParamCardUpgrade: CardUpgrade to apply.
 * ParamBool: If true the CardUpgrade is permanent.
 
