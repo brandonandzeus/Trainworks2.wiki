@@ -515,7 +515,9 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   * ParamCharacterDataPool: Pool of Character Data. One will be selected at random.
 
 ## CardEffectRecursion
-Ugh... where to begin? The name is a misnomer nothing recursive about this. I can best describe this effect as a card mover with the potential to spawn the moved cards and/or apply an upgrade to moved cards. To describe how versatile this CardEffect is, here are a few examples of cards using this effect (Hallowed Halls, Primitive Mold, Wurmkin Etchings, Total Recall, Impish Scholar, Returned Soul, Formless Child, Retch)
+Ugh... where to begin? The name is a misnomer nothing recursive about this. I can best describe this effect as a card mover with the potential to spawn the moved cards and/or apply an upgrade to moved cards. To describe how versatile this CardEffect is, here are a few examples of cards using this effect (Hallowed Halls, Primitive Mold, Wurmkin Etchings, Total Recall, Impish Scholar, Returned Soul, Formless Child, Retch). 
+
+This CardEffect is the implementation of the "Reform" mechanic, by passing in a CardUpgrade.
 
   * TargetMode: Must be one of (DrawPile, Discard, Exhaust, Eaten, or LastDrawnCard). This effect will operate on card(s) from the associated location.
   * TargetCardSelectionMode: Main parameter of this effect. It's worth describing each Enum value
@@ -524,12 +526,12 @@ Ugh... where to begin? The name is a misnomer nothing recursive about this. I ca
      *	ChooseToDeck: You choose a card from some CardPile and it is added back to the Deck.
      *	RandomToDeck: A random card is selected from some CardPile and it is added back to the deck.
      *	RandomToRoom: Spawn random units from deck potentially with a subtype filter.
-     *	RandomToHandWithUpgrades: The "Reform" mechanic. Move a random card to hand (potentially with a subtype filter and card type filter) and apply a CardUpgrade and copy upgrades from the played card to the cards chosen.
+     *	RandomToHandWithUpgrades: Move a random card to hand (potentially with a subtype filter and card type filter) and Copy all upgrades from the played card to the cards chosen. **This one appears to be unused**
      *	RandomToRoomUntilCapacityFull: The "Hallowed Halls" effect. Spawn monsters to the room (potentially with a subtype filter and CardUpgrade applied).
 
   * ParamStr: Localization key of the message to display to user if TargetCardSelectionMode is ChooseToHand or ChooseToDeck.
   * ParamInt: Number of cards to move/spawn if RandomToHand, RandomToDeck, or RandomToRoom.
-  * ParamCardUpgradeData: CardUpgrade to apply.
+  * ParamCardUpgradeData: CardUpgrade to apply. This is valid for any of the CardSelectionModes.
   * TargetCharacterSubtype: Only applies if RandomToRoom or RandomToRoomUntilCapacityFull. The subtype to filter out units. Defaults to the none subtype which matches all units.
   * TargetCardType: Only applies to ChooseTohand, RandomTohand, ChooseToDeck, RandomToDeck, and RandomToHandWithUpgrades. Target card type to filter out cards.
 
