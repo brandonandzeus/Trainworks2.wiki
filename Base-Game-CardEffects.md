@@ -525,7 +525,7 @@ This CardEffect is the implementation of the "Reform" mechanic, by passing in a 
      *	RandomToHand: A random card is selected from some CardPile and it is added to your hand.
      *	ChooseToDeck: You choose a card from some CardPile and it is added back to the Deck.
      *	RandomToDeck: A random card is selected from some CardPile and it is added back to the deck.
-     *	RandomToRoom: Spawn random units from deck potentially with a subtype filter.
+     *	RandomToRoom: Spawn random units from deck potentially with a subtype filter. **Note ParamCardUpgrade is ignored with this option**. *(*This one appears to be unused**
      *	RandomToHandWithUpgrades: Move a random card to hand (potentially with a subtype filter and card type filter) and Copy all upgrades from the played card to the cards chosen. **This one appears to be unused**
      *	RandomToRoomUntilCapacityFull: The "Hallowed Halls" effect. Spawn monsters to the room (potentially with a subtype filter and CardUpgrade applied).
 
