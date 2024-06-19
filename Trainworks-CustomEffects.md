@@ -51,8 +51,9 @@ This version is more configurable allowing you to customize more parameters.
 #### Parameters
 
 * ParamInt: Amount to heal.
-* ParamAdditionalInt: Secondary TargetMode to use.
 * ParamMultiplier: Damage multiplier.
+* AdditionalParamInt: Secondary TargetMode to use.
+* ParamBool: True to split the damage among targets (total amount healed * ParamMultiplier) / num_targets, false to deal the same amount (total amount healed * ParamMultiplier)
 
 ### CardEffectModifyTargetCardCost
 _As of Trainworks 2.4.0_
