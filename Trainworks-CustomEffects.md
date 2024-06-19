@@ -68,7 +68,7 @@ _As of Trainworks 2.4.0_
 
 A genericized version of CardEffectRandomDiscard. The former was hard coded to target the Hand. This version allows you to discard a card from any location through TargetMode. Think of this as CardEffectRecursion except the card goes straight to the trash. You can even filter the candidate cards to discard with TargetCardType or apply a CardUpgrade (temporarily or permanently) to the discarded card through ParamCardUpgradeData.
 
-This will trigger CardTriggerType.OnDiscard as the implementation will move the card to the deck, draw it, then discard it.
+This will trigger CardTriggerType.OnDiscard as the implementation will move the card to the deck and draw it (if it was exhausted/eaten), then discard it.
 
 * TargetCardType: if set filters out cards from targetCards.
 * TargetCharacterSubtype: If TargetCardType is Monster additional filtering based on subtype.
