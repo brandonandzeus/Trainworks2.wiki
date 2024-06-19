@@ -13,7 +13,7 @@ A much-improved generic version of [CardEffectAddTempCardUpgradeToCardsInHand](B
 
 This CardEffect also allows you to choose whether to apply the upgrade to the card as a temporary CardUpgrade or permanently.
 
-The parameters are as follows:
+#### Parameters
 * TargetMode: One of (DrawPile, Eaten, Discard, Exhaust, LastDrawnCard, LastDrawnCard.Invert(), SelfCard, SelfCard.Invert(), or Hand)
 * ParamCardUpgrade: CardUpgrade to apply. The Filters within the CardUpgrade will be used to filter out cards from the target cards.
 * ParamBool: True to apply the CardUpgrade permanently, False for a temporary CardUpgrade.
@@ -28,7 +28,7 @@ A less-quirky improved version of [CardEffectAddTempCardUpgradeToUnits](Base-Gam
 This CardEffect also allows you to choose whether to apply the upgrade as a temporary CardUpgrade or permanently.
 Note that this version still ignores the value of CardUpgradeData.Filters.
 
-The parameters are as follows:
+#### Parameters
 * ParamCardUpgrade: CardUpgrade to apply. The Filters within the CardUpgrade will be used to filter out cards from the target cards.
 * ParamBool: True to apply the CardUpgrade permanently, False for a temporary CardUpgrade.
 
@@ -48,6 +48,8 @@ This version is more configurable allowing you to customize more parameters.
 3. The damage multiplier based on amount healed is set through ParamMultiplier.
 4. Damage dealt can be configured through ParamBool. if true the damage calculated is split among targets. If false then (total healed amount * ParamMultiplier) damage is done to all units.
 
+#### Parameters
+
 * ParamInt: Amount to heal.
 * ParamAdditionalInt: Secondary TargetMode to use.
 * ParamMultiplier: Damage multiplier.
@@ -58,6 +60,8 @@ _As of Trainworks 2.4.0_
 A genericized version of the similar CardEffect of the same name from the base game. The base game's CardEffect was hardcoded to target the hand.
 
 Additionally, the Cost modification can be made permanent through ParamBool
+
+#### Parameters
 
 * TargetCardType: Target card filter. Note default is Spell cards only. Set to CardType.Invalid to disable filtering.
 * ParamInt: Cost modification
@@ -71,6 +75,8 @@ A genericized version of CardEffectRandomDiscard. The former was hard coded to t
 
 This will trigger CardTriggerType.OnDiscard as the implementation will move the card to the deck and draw it (if it was exhausted/eaten), then discard it.
 
+#### Parameters
+
 * TargetCardType: (Required) Target card filter. Note default is Spell cards only. Set to CardType.Invalid to disable filtering.
 * TargetCharacterSubtype: If TargetCardType is Monster additional filtering based on subtype. The default is the None subtype which matches all.
 * ParamCardUpgrade: CardUpgrade to apply. Note that CardUpgradeMaskData filters can be applied to restrict the upgrade from hitting non matching cards.
@@ -83,11 +89,15 @@ A safe version of [CardTraitScalingUpgradeUnitAttack](Base-Game-CardTraits#cardt
 
 This is a scaling CardTrait for parameters see the section of [ScalingCardTrait parameters](Base-Game-CardTraits#generic-scaling-card-trait-parameters).
 
+#### Parameters
+
 * ParamInt: Multiplier
 * ParamCardUpgradeData: CardUpgrade that should be scaled.
 
 ### CardTraitScalingUpgradeUnitHealthSafely
 A safe version of [CardTraitScalingUpgradeUnitHealth](Base-Game-CardTraits#cardtraitscalingupgradeunithealth) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
+
+#### Parameters
 
 * ParamInt: Multiplier
 * ParamCardUpgradeData: CardUpgrade that should be scaled.
@@ -95,11 +105,15 @@ A safe version of [CardTraitScalingUpgradeUnitHealth](Base-Game-CardTraits#cardt
 ### CardTraitScalingUpgradeUnitSizeSafely
 A safe version of [CardTraitScalingUpgradeUnitSize](Base-Game-CardTraits#cardtraitscalingupgradeunitsize) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
 
+#### Parameters
+
 * ParamInt: Multiplier
 * ParamCardUpgradeData: CardUpgrade that should be scaled.
 
 ### CardTraitScalingUpgradeUnitStatusEffectSafely
 A safe version of [CardTraitScalingUpgradeUnitStatusEffect](Base-Game-CardTraits#cardtraitscalingupgradeunitstatuseffect) intended to be used on Monster Cards. This Card Trait completely avoids the issue that Kinhost Carapace has by restricting the effects of the CardTrait to a single CardUpgrade type that is specified within the CardTrait.
+
+#### Parameters
 
 * ParamInt: Multiplier
 * ParamCardUpgradeData: CardUpgrade that should be scaled.
@@ -119,6 +133,8 @@ This version checks the following
 
 This RoomModifier can be extended by mods by adding to the list of Damaging CardEffects via adding to `RoomStateDamageSpellCostModifier.DamagingCardEffects`
 
+#### Parameters
+
 * ParamInt: Spell cost modifier.
 
 ### RoomStateHealSpellCostModifier
@@ -132,6 +148,8 @@ This version checks the following
 * OR If the card has a CardTriggerEffect.OnCast with a CardEffect that are healing (see list above).
 
 This RoomModifier can be extended by mods by adding to the list of Healing CardEffects via adding to `RoomStateHealSpellCostModifier.OtherHealingCardEffects`
+
+#### Parameters
 
 * ParamInt: Spell cost modifier.
 
