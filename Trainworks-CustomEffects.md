@@ -159,7 +159,7 @@ _As of Trainworks 2.4.0_
 ### Character Target Modes.
 * Strongest: The unit with the most attack from the list of valid targets is selected. If multiple targets fit the condition then the frontmost is selected.
 * StrongestExcludingSelf: Like the above, but selfTarget (The character who triggered the effect) can not be selected. This TargetMode is only valid within a CharacterTriggerData's Effects.
-* OverrideTarget: This one is only for Custom Card Triggers / Character Triggers. Simply specifies the `overrideTargetCharacter` that was passed to `CombatManager.QueueAndRunTrigger`. This removes the need to write a Custom Card Effect to handle that specific parameter. Note that LastAttackedCharacter also uses overrideTargetCharacter, however that requires selfTarget to be defined.
+* OverrideTarget: This one is only for Custom Card Triggers / Character Triggers. Simply specify the `overrideTargetCharacter` that was passed to `CombatManager.QueueAndRunTrigger`. This removes the need to write a Custom Card Effect to handle this specific parameter. Note that LastAttackedCharacter also uses overrideTargetCharacter (along with attacked characters), however, that requires selfTarget to be defined. Otherwise, this overrideTargetCharacter parameter is unused in the base game.
 
 
 ### Card Target Modes.
