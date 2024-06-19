@@ -14,7 +14,7 @@ A much-improved generic version of [CardEffectAddTempCardUpgradeToCardsInHand](B
 This CardEffect also allows you to choose whether to apply the upgrade to the card as a temporary CardUpgrade or permanently.
 
 The parameters are as follows:
-* TargetMode: One of (DrawPile, Eaten, Discard, Exhaust, LastDrawnCard, SelfCard, SelfCard.Invert(), or Hand)
+* TargetMode: One of (DrawPile, Eaten, Discard, Exhaust, LastDrawnCard, LastDrawnCard.Invert(), SelfCard, SelfCard.Invert(), or Hand)
 * ParamCardUpgrade: CardUpgrade to apply. The Filters within the CardUpgrade will be used to filter out cards from the target cards.
 * ParamBool: True to apply the CardUpgrade permanently, False for a temporary CardUpgrade.
 
@@ -59,6 +59,7 @@ A genericized version of the similar CardEffect of the same name from the base g
 
 Additionally, the Cost modification can be made permanent through ParamBool
 
+* TargetCardType: Target card filter. Note default is Spell cards only. Set to CardType.Invalid to disable filtering.
 * ParamInt: Cost modification
 * ParamBool: True to make the cost modification permanent, false for temporary.
 
@@ -70,10 +71,10 @@ A genericized version of CardEffectRandomDiscard. The former was hard coded to t
 
 This will trigger CardTriggerType.OnDiscard as the implementation will move the card to the deck and draw it (if it was exhausted/eaten), then discard it.
 
-* TargetCardType: if set filters out cards from targetCards.
-* TargetCharacterSubtype: If TargetCardType is Monster additional filtering based on subtype.
-* ParamCardUpgrade: CardUpgrade to apply.
-* ParamBool: If true the CardUpgrade is permanent.
+* TargetCardType: (Required) Target card filter. Note default is Spell cards only. Set to CardType.Invalid to disable filtering.
+* TargetCharacterSubtype: If TargetCardType is Monster additional filtering based on subtype. The default is the None subtype which matches all.
+* ParamCardUpgrade: CardUpgrade to apply. Note that CardUpgradeMaskData filters can be applied to restrict the upgrade from hitting non matching cards.
+* ParamBool: If true the CardUpgrade is applied permanently.
 
 ## Card Traits
 
