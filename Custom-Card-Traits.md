@@ -66,8 +66,13 @@ So let's dive into it. Here's CardTraitTrinity. Comments and noteworthy things a
             // If you don't intend on providing localization. You can just return the text.
             return string.Format("<b>Trinity {0}</b>", GetParamInt() + 1);
 
-            // Highly recommended to create a LocalizationKey
-            //return string.Format(LocalizeTraitKey("CardTraitTrinity_CardText"), GetParamInt());
+            // Highly recommended to create a LocalizationKey for it. 
+            // Warning: There is a potential for this to be called before your mod is set up, (Specifically when the SaveGame data is loaded).
+            // This means you will need to handle a null result from LocalizeTraitKey.
+            //var text = LocalizeTraitKey("CardTraitTrinity_CardText")
+            //if (text == null)
+            //  return string.Empty;
+            //return string.Format(text, GetParamInt());
         }
 
         // This method provides a TooltipTile. If you intend on showing a Tooltip, the CardTraitClass Name needs to be whitelisted for it.
