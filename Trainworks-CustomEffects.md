@@ -172,33 +172,36 @@ _As of Trainworks 2.4.0_
 ### Inverted Target Modes
 Any previous Character TargetMode (except Tower and Pyre) can be inverted. In this case, the following happens.
 
-* For Character Target Modes
-   * We take the list of all characters selected by Team Type. Let's call this Set A
-   * Any targets from the original target mode  This is Set B.
-   * The set difference between A - B will be the targets selected.
-* For Card Target Modes
+* For inverted Character Target Modes
+   * We take the list of all characters selected by TargetTeamType on the floor. Let's call this Set A
+   * Any targets from the original target mode and targeting params. This is Set B.
+   * The set difference A - B will be the targets selected.
+* For inverted Card Target Modes
    * Only PlayedCard and LastDrawnCard can be inverted. All Cards in hand except the played card / last drawn card are targeted.
 
 Any TargetMode can be inverted by calling the Invert() function on the TargetMode.
+
+**Note** behavior is not defined if LastTargetedCharacters.Invert() is used as a TargetMode and the CardEffect's TargetMode that ran directly before it was Tower or Pyre
 
 Examples: 
 
 1. Target every Monster unit that wasn't selected when the card was played.
 ```
 TargetMode = TargetMode.DropTargetCharacter.Invert(),
-TeamType = Team.Type.Monsters,
+TargetTeamType = Team.Type.Monsters,
 ```
 
 2. Target every unit on the floor that is not a Train Steward.
 ```
 TargetMode = TargetMode.Room.Invert(),
-TeamType = Team.Type.Monsters | Team.Type.Heroes,
+TargetTeamType = Team.Type.Monsters | Team.Type.Heroes,
 TargetCharacterSubtype = VanillaSubtypeIDs.Steward,
 ```
 
 3. All heroes on the floor except the weakest hero unit with spikes.
+If no heroes on the floor have spikes this will select all hero units.
 ```
 TargetMode = TargetMode.Weakest.Invert(),
-TeamType = Team.Type.Heroes,
+TargetTeamType = Team.Type.Heroes,
 TargetModeStatusEffectsFilter = {VanillaStatusEffectIDs.Spikes}
 ```
