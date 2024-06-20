@@ -75,7 +75,7 @@ For all card effects targeting Characters. Here's an explanation of the targetin
 At the very least you'll need.
 
 * TargetMode: TargetMode enum value
-* TeamType: Enum flag setting. Can be Team.Type.None, Team.Type.Heroes, Team.Type.Monsters, or (Team.Type.Heroes | Team.Type.Monsters)
+* TargetTeamType: Enum flag setting. Can be Team.Type.None, Team.Type.Heroes, Team.Type.Monsters, or (Team.Type.Heroes | Team.Type.Monsters)
 
 Now if the TargetMode is not one of (Self, LastAttackedCharacter, LastFeederCharacter, Pyre, LastTargetedCharacters, Tower, or LastAttackerCharacter) these additional parameters can be used.
 
@@ -88,7 +88,7 @@ Now if the TargetMode is not one of (Self, LastAttackedCharacter, LastFeederChar
 
 #### Character TargetMode explanations.
 
-* Room - Combined with TeamType targets all units in a room. (Ex TargetMode = Room, TeamType = Monsters is target all monsters in the room)
+* Room - Combined with TargetTeamType targets all units in a room. (Ex TargetMode = Room, TargetTeamType = Monsters is target all monsters in the room)
 * RandomInRoom - A single random target is selected from those available.
 * FrontInRoom - The unit in front is selected.
 * RoomHealTargets - Like room, except filters out units that can't be healed. Currently only used by healing enemy units.
@@ -308,7 +308,7 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
 **Warning Spell cards using this card effect are not eligible for Tethy's Conduit route's spell cost reduction for damaging spell cards**
 
   * TargetMode: **Must be set to Room**
-  * TeamType: **Must be set to Heroes | Monsters**
+  * TargetTeamType: **Must be set to Team.Type.Heroes | Team.Type.Monsters**
   * ParamInt: Damage multiplier 
   * ParamStr: Subtype Id
 
