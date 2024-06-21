@@ -576,7 +576,7 @@ The egg card effect. This effect removes stacks of a specific status effect base
       * ParamMultiplier: Multiplier
 
 ## CardEffectSacrifice
-  When specified in a Card requires a valid sacrifice to play the card. This card effect kills one or more units. This CardEffect is a Fake CardTrait adding the text Sacrifice <Subtype> to the top of the card.
+  When specified in a Card requires a valid sacrifice to play the card. This card effect kills one or more units. This CardEffect is a Fake CardTrait adding the text Sacrifice <Subtype> to the top of the card. (Note since this CardEffect is referenced a lot in the codebase, I should note that the base game only uses this effect with TargetMode.Self or TargetMode.DropTargetCharacter)
 
   * ParamBool: Do not fully remove the unit. (Seems to be set for Egg units' hatch effect).
   * ParamSubtype: Filter targets based on their subtype. If the unit's subtypes doesn't include the specified subtype it is removed from the list of targets.
