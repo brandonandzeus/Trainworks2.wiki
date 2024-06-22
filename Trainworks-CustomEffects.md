@@ -171,7 +171,8 @@ _As of Trainworks 2.4.0_
 
 ### Inverted Target Modes
 _As of Trainworks 2.5.0_
-Any previous Character TargetMode (except Tower, Pyre, LastTargetedCharacters) can be inverted. In this case, the following happens.
+
+Any previous Character TargetMode (except Tower and Pyre) can be inverted. In this case, the following happens.
 
 * For inverted Character Target Modes
    * We take the list of all characters selected by TargetTeamType on the floor. Let's call this Set A
