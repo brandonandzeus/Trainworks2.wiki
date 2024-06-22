@@ -10,9 +10,9 @@
 
 These effects generally apply Permanent upgrades to cards. There is a parameter to restrict the upgrades to a SingleBattle, however, it doesn't generally work across these effect classes. I will make note of which ones work and which don't. The usefulness in Trigger Effects comes from upgrading the Card that triggered the effect easily which you can't easily do with the CardEffects in the base game (would require a custom effect class)
 
-```
-    **NOTICE** As of Trainworks 2.4.0 You don't need to use these. With `CardEffectAddCardUpgradeToTargetCards` or `CardEffectAddCardUpgradeToTargetUnits` and setting TargetMode to `TargetModes.PlayedCard` the effect will be the same as `CardTriggerEffectBuffCharacterDamage`, `CardTriggerEffectBuffCharacterMaxHP`, `CardTriggerEffectBuffSpellDamage` or `CardTriggerUpgradEffect`. Instead of `PersistentMode`, ParamBool for `CardEffectAddCardUpgradeToTargetCards` or `CardEffectAddCardUpgradeToTargetUnits` will make the upgrade permanent for the run if set to true.
-```
+
+> **NOTICE** As of Trainworks 2.4.0 You don't need to use these. With `CardEffectAddCardUpgradeToTargetCards` or `CardEffectAddCardUpgradeToTargetUnits` and setting TargetMode to `TargetModes.PlayedCard` the effect will be the same as `CardTriggerEffectBuffCharacterDamage`, `CardTriggerEffectBuffCharacterMaxHP`, `CardTriggerEffectBuffSpellDamage` or `CardTriggerUpgradEffect`. Instead of `PersistentMode`, ParamBool for `CardEffectAddCardUpgradeToTargetCards` or `CardEffectAddCardUpgradeToTargetUnits` will make the upgrade permanent for the run if set to true.
+
 
 Another note you can't mix and match the PersistenceMode across trigger effects. You can't have a card with a TriggerEffect that is SingleRun and another that is SingleBattle since all of the trigger effects modify the Permanent CardStateModifiers object (CardState.cardModifiers) (this is likely a bug).
 
