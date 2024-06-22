@@ -170,6 +170,7 @@ _As of Trainworks 2.4.0_
   * Hand: Now working! Previously this didn't fill the targetCards in CardEffectParams.
 
 ### Inverted Target Modes
+_As of Trainworks 2.5.0_
 Any previous Character TargetMode (except Tower, Pyre, LastTargetedCharacters) can be inverted. In this case, the following happens.
 
 * For inverted Character Target Modes
