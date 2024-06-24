@@ -2,21 +2,6 @@
 
 Custom Localization is supported by the framework, by loading a CSV file. There are two parts to implementing it in your mod!
 
-## Patching in the file loader
-
-To import the CSV, you must call CustomLocalizationManager.ImportCSV(path). This must be done at some point after the base game has loaded their localization library. If done before that, the game will crash gloriously. If done afterwards, you can import at any time, as many times as you like. The suggested method for most users is to call it once using the following hook.
-
-```
-    [HarmonyPatch(typeof(LocalizationManager), "UpdateSources")]
-    class RegisterLocalizationStrings
-    {
-        // The path passed here is relative to BepInEx/plugins/
-        static void Postfix()
-        {
-            CustomLocalizationManager.ImportCSV("mymodfolder/localization.csv");
-        }
-    }
-```
 
 ## Crafting the CSV
 
@@ -32,6 +17,21 @@ at any time.
 
 CSV Template: https://docs.google.com/spreadsheets/d/1RxlbAcUtrf8RFC1eOE_NqWbgztq6ROJf-zwtPylHupw/edit?usp=sharing
 
+## Importing the CSV file
+
+To import the CSV, you must call CustomLocalizationManager.ImportCSV(path). This should only be done **ONCE** in your Plugin's Initialize method.
+Any attempts to import a CSV file multiple times will result in it being ignored.
+
+Additionally, once the game starts and the main menu is up any additional localizations can't be added via Trainworks. This is to prevent misuse from modders as the internal localization library is very slow and calling these functions many times will slow the game down.
+
+So any calls to the localization library are batched and it's all uploaded to the localization library once to improve start-up time.
+
+This means that while you are building all of your data you won't be able to localize any strings from within your CSV file, that shouldn't be an issue, but if it is (for instance you are generating text) You will need to use [I2.Loc's parameters](https://inter-illusion.com/assets/I2LocalizationManual/Parameters.html)
+
+Note that if your generated text includes replacement text like [attack] [gold] etc you will need to call
+`LocalizationManager.ApplyLocalizationParams(ref text)` on your generated text to parse those with their replacement strings.
+
+
 ## Issues
 
 Plural data is broken in the library when importing from csv, and I was too lazy to debug, so there's no plural support currently. Notes on how to implement are in the source file.
@@ -41,7 +41,7 @@ Plural data is broken in the library when importing from csv, and I was too lazy
 The following in descriptions will be replaced with the appropriate symbol or value
 
 ### key: 
-#: replace # with an a positive int
+#: replace # with an a positive number
 
 Text: Replace with Text of your choice
 
@@ -80,7 +80,11 @@ Text: Replace with Text of your choice
 
 [effect#.status#.power]: get the ParamInt of the Status at Index of the Effect at Index
 
-[effect#.upgrade.bonussize]:
+[effect#.upgrade.bonussize]: Get the Size of a CardUpgrade
+
+[trait#] Get the CardTrait at Index
+
+See: The `CardTextReplacements` class for a full list of what you can use here.
 
 ### Text Tags:
 
