@@ -66,7 +66,6 @@ Additionally, the Cost modification can be made permanent through ParamBool
 
 * TargetCardType: Target card filter. Note default is Spell cards only. Set to CardType.Invalid to disable filtering.
 * ParamInt: Cost modification
-* ParamBool: True to make the cost modification permanent, false for temporary.
 
 
 ### CardEffectRandomDiscardFromCardPile
