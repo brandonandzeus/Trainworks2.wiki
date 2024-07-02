@@ -269,6 +269,8 @@ This may be bugged though depending on if this Trait is present on a Spell Card 
 ## CardTraitStrongerMagicPower
 Attuned
 
+*Note* for compatibility with Rising's UBP mod please set `ParamInt` to 5. Otherwise, the card will show its trait as `Attuned 0` possibly making the trait useless.
+
 ## CardTraitTreasure
 Offering. Plays itself when discarded (but not by the end of turn discard).
 
