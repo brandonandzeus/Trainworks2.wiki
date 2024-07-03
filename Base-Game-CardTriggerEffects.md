@@ -23,9 +23,11 @@ I wouldn't bother with these if you are trying to apply a temporary upgrade to a
 As mentioned earlier combining Trigger effects with differing PersistenceModes set will clear the Permanent buffs along with the SingleBattle buffs. This isn't an issue if you had instead use CardEffects to apply the temporary upgrades to a card.
 
 ## CardTriggerBuffEffect
-*This appears to be unused and has a bug* This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
+*This appears to be unused and has many bugs* This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
 
 The bug is that at the end of the battle, CardState.ResetEffects can potentially reorder the effects within a card if PersistenceMode is set to SingleBattle. That can be catastrophic if the card depends on replacement text for the description. The bug does not happen if the Card only has one effect.
+
+Additionally, an even worse bug is possible if PersistenceMode is SingleRun. If the player exits and returns to a run, the changes made by this CardTriggerEffect will be lost. Modifications to a CardEffectState within a CardState during a run are not saved.
 
 Note that the CardEffectBase subclass is completely reset when CardState.ResetEffects is called so if you have any lingering data within the class it will be reset with a new instance.
 
