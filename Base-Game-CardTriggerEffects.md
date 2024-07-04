@@ -23,7 +23,7 @@ I wouldn't bother with these if you are trying to apply a temporary upgrade to a
 As mentioned earlier combining Trigger effects with differing PersistenceModes set will clear the Permanent buffs along with the SingleBattle buffs. This isn't an issue if you had instead use CardEffects to apply the temporary upgrades to a card.
 
 ## CardTriggerBuffEffect
-*This appears to be unused and has many bugs* This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
+_**This appears to be unused and has many bugs**_ This effect appears to allow you to modify a CardEFfect (in CardData.Effects) when the card is played. The only modification that can be done is to ParamInt or ParamMinInt/ParamMaxInt.
 
 The bug is that at the end of the battle, CardState.ResetEffects can potentially reorder the effects within a card if PersistenceMode is set to SingleBattle. That can be catastrophic if the card depends on replacement text for the description. The bug does not happen if the Card only has one effect.
 
@@ -50,17 +50,17 @@ This effect applies a damage buff to a spell card. The only difference between t
   * ParamInt: Amount of spell damage to add (or subtract).
 
 ## CardTriggerEffectDrawAdditionalNextTurn
-*This appears to be unused*. Honestly, this effect shouldn't exist since a CardTriggerEffect can include normal CardEffects. You can just as easily use [CardEffectDrawAdditionalNextTurn](Base-Game-CardEffects#cardeffectdrawadditionalnextturn).
+**This appears to be unused**. Honestly, this effect shouldn't exist since a CardTriggerEffect can include normal CardEffects. You can just as easily use [CardEffectDrawAdditionalNextTurn](Base-Game-CardEffects#cardeffectdrawadditionalnextturn).
 
   * ParamInt: Number of cards to draw next turn.
 
 ## CardTriggerEffectGainEnergyNextTurn
-*This appears to be unused* Like CardTriggerEffectDrawAdditionalNextTurn, this effect is similar to the [CardEffect](Base-Game-CardEffects#cardeffectgainenergynextturn) of the same name, but with less functionality.
+**This appears to be unused** Like CardTriggerEffectDrawAdditionalNextTurn, this effect is similar to the [CardEffect](Base-Game-CardEffects#cardeffectgainenergynextturn) of the same name, but with less functionality.
 
   * ParamInt: Amount of ember to gain next turn.
 
 ## CardTriggerUpgradeEffect
-*This appears to have a bug* This Trigger Effect is used by Lil' Fade's spikes upgrade path. Applies a CardUpgrade to a Card and if it is a Monster Card also applies the upgrade to all instances of the Monster that have been spawned by the card. [Bug] The Upgrade appears to be permanent regardless of the PersistenceMode. PersistenceMode.SingleBattle is ignored here as the upgrade is applied to the permanent CardStateModifiers (CardState.cardModifiers) which isn't cleared at the end of battle.
+**This appears to have a bug** This Trigger Effect is used by Lil' Fade's spikes upgrade path. Applies a CardUpgrade to a Card and if it is a Monster Card also applies the upgrade to all instances of the Monster that have been spawned by the card. **[Bug]** The Upgrade appears to be permanent regardless of the PersistenceMode. PersistenceMode.SingleBattle is ignored here as the upgrade is applied to the permanent CardStateModifiers (CardState.cardModifiers) which isn't cleared at the end of battle.
 
 As a workaround, if you need to apply an upgrade that lasts a single battle then one of the CardEffectAddTempCardUpgradeToXXX can be used.
 
