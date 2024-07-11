@@ -84,6 +84,10 @@ However, this isn't a drop-in replacement. API changes will break existing code,
 * **Renamed `UpgradeIconPath` to `AssetPath`.** This keeps consistency with other Builders.
 * Added new properties `IsUnique`, `LickedPactDuplicateRarity`, `SourceSynthesisUnit`, and `IsUnitSynthesisUpgrade` 
 
+**IMPORTANT** When migrating set UpgradeID to what UpgradeTitleKey was, add this code after you've built the upgrade.
+`GameDataMigrationManager.MigrateOldCardUpgradeID(UpgradeID, builtCardUpgrade.GetID())`
+This will preserve runs from the older CardUpgradeDataBuilder
+
 ## CardUpgradeMaskDataBuilder
 
 * **New required Property `CardUpgradeMaskID`.** Not a hard requirement to set this and will throw a warning if unset, but technically the object should have a name.
