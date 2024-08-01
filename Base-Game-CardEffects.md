@@ -353,7 +353,7 @@ The killing step of this card effect will not kill Minibosses, Bosses, Champions
   * TargetCardType: (Required) Type of card to draw (Must be one of Spell, Monster, Blight, Junk)
 
 ## CardEffectEnchant
-  Sets up an Enchanter effect. An Enchanter is a unit that gives a temporary status effect to units on the same floor. If the unit is killed or the other units are moved from the floor, they lose the status effect given to them by the enchanter. Note that this effect should be placed in a CharacterTrigger of type `AfterSpawnEnchant`. Note that if the status effect given is stackable if additional units are spawned (moved) onto the floor all units will receive an additional stack of the enchanter's status effect (This may not be intended depending on your needs).
+  Sets up an Enchanter effect. An Enchanter is a unit that gives a temporary status effect to units on the same floor. If the unit is killed or the other units are moved from the floor, they lose the status effect given to them by the enchanter. Note that this effect should be placed in a CharacterTrigger of type `AfterSpawnEnchant`. Note that if this effect is used on a Monster, you should also give that same monster the Enchanted status as a StartingStatusEffect since it doesn't apply the status to itself.
 
   1. Applies a status effect.
       * ParamStatusEffects: **Must be size 1**. Status Effect and number of stacks to apply
