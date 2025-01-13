@@ -42,6 +42,7 @@
     * [Trainworks Custom Effects reference](Trainworks-CustomEffects)
   * Asset Tutorials
     * [Adding Assets](Adding-Assets)
+    * [Animated Cards](Animated-Cards)
     * [Intro to Spine Animations / Recoloring Characters](Intro-to-Spine-Animations---Recoloring-characters)
     * [Animated Custom Character](Animated-Custom-Character)
   * Misc Tutorials
